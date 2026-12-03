@@ -2,7 +2,7 @@
 ### PETI SURAT 842, 91008 TAWAU, SABAH (KOD SEKOLAH: XBA3037)
 **Alamat Rasmi:** Peti Surat 842, 91008 Tawau, Sabah  
 **Moto Sekolah:** *"Berusaha • Berilmu • Berbakti"*  
-**Pembangun & Pentadbir Sistem:** **MOHAMMAD FIKREY BIN ABDUL GAPAR** (*Lead System Architect, Pentadbir Sistem & Guru Kelas 6 Jayyid*)
+**Pembangun & Pentadbir Sistem:** **MOHAMMAD FIKREY BIN ABDUL GAPAR** (*Pentadbir Sistem & Guru Kelas 6 Iltizam*)
 
 ---
 
@@ -22,7 +22,7 @@ Sistem ini memusatkan pengurusan pentadbiran sekolah serta unit kurikulum, membo
    - **Kanan:** Lencana Vektor Rasmi Sekolah Kebangsaan Ranggu dengan Obor Ilmu, Buku Terbuka, Roda Kemajuan dan Laurel Kehormat.
 
 2. **Ringkasan Eksekutif & Statistik Semasa:**
-   - Bilangan Guru (42 orang), Enrolmen Murid (586 orang), Bilangan Kelas (18 kelas + 2 prasekolah), Bilangan Panitia (12 unit), Pencapaian PBD (94.8%), dan Status Sesi Persekolahan semasa.
+   - Pemantauan sesi 2027 merangkumi guru kelas Tahun 1–6, panitia dan rumah sukan guru. Paparan enrolmen menunggu pengesahan APDM. Analisis PBD 2026 kekal sebagai arkib.
    - Jam digital masa nyata (MYT Waktu Malaysia) & Kalendar Masihi.
    - Papan Pengumuman Rasmi Pentadbiran & Maklumat Guru Bertugas Mingguan.
    - Hab Pautan Pintas Sistem Rasmi KPM (*idMe/MOEIS, DELIMa, APDM, e-Operasi, SPLKPM, SSDM*).
@@ -116,5 +116,5 @@ Ikon lencana SK Ranggu akan muncul di skrin telefon seperti aplikasi rasmi!
 
 ---
 
-*Hak Cipta © 2026 Unit Pengurusan Pentadbiran SK Ranggu Tawau, Sabah.*  
+*Hak Cipta © 2027 Unit Pengurusan Pentadbiran SK Ranggu Tawau, Sabah.*
 *Dicipta dengan dedikasi oleh Momon.*

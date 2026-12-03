@@ -224,3 +224,180 @@ dialog.hidden,
     border: 1px solid #94a3b8 !important;
   }
 }
+
+/* ==========================================================================
+   TEMA 2027: CERAH, SEGAR & MESRA BACA
+   Mengekalkan identiti biru sekolah tanpa latar hitam/navy yang berlebihan.
+   ========================================================================== */
+.theme-2027-light {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(186, 230, 253, 0.55), transparent 28rem),
+    linear-gradient(180deg, #f8fcff 0%, #eff8ff 52%, #f8fafc 100%);
+  color: #1e293b;
+}
+
+.theme-2027-light > div.bg-royal-950 {
+  background: linear-gradient(90deg, #ffffff 0%, #eff8ff 48%, #e0f2fe 100%) !important;
+  color: #334155 !important;
+  border-color: #bae6fd !important;
+  box-shadow: 0 1px 12px rgba(14, 116, 144, 0.08);
+}
+
+.theme-2027-light > div.bg-royal-950 [class~="text-white"],
+.theme-2027-light > div.bg-royal-950 [class~="text-slate-300"],
+.theme-2027-light > div.bg-royal-950 [class~="text-slate-400"] {
+  color: #334155 !important;
+}
+
+.theme-2027-light > div.bg-royal-950 [class~="text-amber-300"],
+.theme-2027-light > div.bg-royal-950 [class~="text-amber-400"] {
+  color: #a16207 !important;
+}
+
+.theme-2027-light .bg-prestige-hero {
+  background: linear-gradient(135deg, #f0f9ff 0%, #dbeafe 42%, #bae6fd 72%, #93c5fd 100%);
+  border-color: #fbbf24 !important;
+  box-shadow: 0 12px 30px rgba(30, 64, 175, 0.12);
+}
+
+.theme-2027-light .bg-prestige-hero::before {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(250, 204, 21, 0.22) 0%, transparent 35%),
+    radial-gradient(circle at 82% 70%, rgba(14, 165, 233, 0.18) 0%, transparent 45%);
+}
+
+.theme-2027-light .bg-prestige-hero [class~="text-white"] {
+  color: #0f2b59 !important;
+  text-shadow: none !important;
+}
+
+.theme-2027-light .bg-prestige-hero [class~="text-slate-200"],
+.theme-2027-light .bg-prestige-hero [class~="text-slate-300"] {
+  color: #334155 !important;
+}
+
+.theme-2027-light .bg-prestige-hero [class~="text-amber-300"],
+.theme-2027-light .bg-prestige-hero [class~="text-amber-200"] {
+  color: #92400e !important;
+}
+
+.theme-2027-light .bg-prestige-hero [class~="text-emerald-300"],
+.theme-2027-light .bg-prestige-hero [class~="text-emerald-200"] {
+  color: #047857 !important;
+}
+
+.theme-2027-light .bg-prestige-hero [class~="text-blue-200"],
+.theme-2027-light > div.bg-royal-950 [class~="text-sky-300"] {
+  color: #075985 !important;
+}
+
+.theme-2027-light > div.bg-royal-950 [class~="text-emerald-300"],
+.theme-2027-light > div.bg-royal-950 [class~="text-emerald-400"] {
+  color: #065f46 !important;
+}
+
+.theme-2027-light .bg-prestige-hero h1 {
+  filter: none;
+}
+
+.theme-2027-light .nav-glass {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #bae6fd;
+  box-shadow: 0 8px 24px rgba(14, 116, 144, 0.08);
+}
+
+.theme-2027-light main {
+  background-color: rgba(255, 255, 255, 0.56);
+  border-left: 1px solid rgba(186, 230, 253, 0.65);
+  border-right: 1px solid rgba(186, 230, 253, 0.65);
+}
+
+.theme-2027-light #liveDigitalTime {
+  background: #e0f2fe;
+  border-color: #93c5fd;
+  color: #164e63 !important;
+  box-shadow: none;
+}
+
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"][class*="from-royal-950"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"][class*="from-red-950"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"][class*="from-blue-900"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"][class*="from-royal-950"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"][class*="from-red-950"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"][class*="from-blue-900"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"][class*="from-royal-900"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-br"][class*="from-blue-900"] {
+  background: linear-gradient(135deg, #ffffff 0%, #eef8ff 55%, #dbeafe 100%) !important;
+  color: #0f2b59 !important;
+  border: 1px solid #bfdbfe !important;
+  box-shadow: 0 14px 32px rgba(30, 64, 175, 0.10) !important;
+}
+
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="text-white"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="text-white"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-br"] [class~="text-white"] {
+  color: #0f2b59 !important;
+  text-shadow: none !important;
+}
+
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="text-slate-200"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="text-slate-300"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="text-slate-400"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="text-slate-200"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="text-slate-300"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="text-slate-400"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-br"] [class~="text-blue-200"],
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-br"] [class~="text-blue-300"] {
+  color: #475569 !important;
+}
+
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="text-amber-300"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="text-amber-300"] {
+  color: #a16207 !important;
+}
+
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="text-emerald-300"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="text-emerald-300"] {
+  color: #047857 !important;
+}
+
+.theme-2027-light main .rounded-2xl[class*="bg-gradient-to-r"] [class~="bg-white/10"],
+.theme-2027-light main .rounded-3xl[class*="bg-gradient-to-r"] [class~="bg-white/10"] {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: #bfdbfe !important;
+}
+
+.theme-2027-light .executive-card {
+  box-shadow: 0 8px 22px rgba(30, 64, 175, 0.07);
+}
+
+.theme-2027-light .executive-card:hover {
+  box-shadow: 0 18px 34px rgba(14, 116, 144, 0.14);
+  border-color: #7dd3fc;
+}
+
+.theme-2027-light .bg-watermark::after {
+  opacity: 0.022;
+}
+
+.theme-2027-light main :is([class*="from-royal-950"], [class*="from-blue-900"], [class*="from-red-950"]) :is([class~="text-sky-200"], [class~="text-sky-300"], [class~="text-blue-300"], [class~="text-teal-200"]) {
+  color: #075985 !important;
+}
+
+.theme-2027-light main :is([class*="from-royal-950"], [class*="from-blue-900"], [class*="from-red-950"]) :is([class~="text-amber-200"], [class~="text-yellow-300"]) {
+  color: #854d0e !important;
+}
+
+.theme-2027-light main :is([class*="from-royal-950"], [class*="from-blue-900"], [class*="from-red-950"]) :is([class~="text-purple-300"], [class~="text-indigo-300"], [class~="text-pink-300"]) {
+  color: #6b21a8 !important;
+}
+
+.theme-2027-light footer {
+  background: #eaf5ff;
+  color: #334155;
+  border-color: #bfdbfe;
+}
+
+.theme-2027-light footer :is(.text-white, .text-slate-300, .text-slate-400, .text-amber-300) {
+  color: #1e3a5f;
+}

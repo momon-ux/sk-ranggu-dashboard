@@ -1,6 +1,6 @@
 // Service Worker Rasmi SK Ranggu PWA
-// Versi: 20261008_v30_pwa_logo_3d
-const CACHE_NAME = 'sk-ranggu-pwa-v30-logo-3d';
+// Versi: 20271203_v1_sesi_2027_tema_cerah
+const CACHE_NAME = 'sk-ranggu-pwa-v31-sesi-2027-light';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -30,11 +30,11 @@ const ASSETS_TO_CACHE = [
   './assets/suis/favicon-32.png',
   './assets/suis/favicon-64.png',
   './assets/suis/favicon.ico',
-  './js/data.js',
-  './js/sheets.js',
-  './js/admin.js',
-  './js/app.js',
-  './css/style.css'
+  './js/data.js?v=20271203_v1',
+  './js/sheets.js?v=20271203_v1',
+  './js/admin.js?v=20271203_v1',
+  './js/app.js?v=20271203_v1',
+  './css/style.css?v=20271203_v1'
 ];
 
 self.addEventListener('install', (event) => {
@@ -53,7 +53,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith('sk-ranggu-pwa-') && key !== CACHE_NAME) {
             console.log('Memadam cache PWA lapuk:', key);
             return caches.delete(key);
           }

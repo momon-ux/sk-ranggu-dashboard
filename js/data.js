@@ -2438,18 +2438,237 @@ window.getStaffPhoto = function(name) {
 // ==========================================================================
 // PENYIMPANAN LOCALSTORAGE & PEMBERSIHAN CACHE VERSI LAMA
 // ==========================================================================
+function apply2027OfficialUpdates(data) {
+  const photo = (slug) => `assets/photos/${slug}.jpg`;
+  const classRow = (tahun, kelas, guru, slug) => ({
+    tahun,
+    kelas,
+    guru,
+    total: null,
+    lelaki: null,
+    perempuan: null,
+    photo: photo(slug)
+  });
+
+  data.school.academicSession = "Sesi Persekolahan 2027";
+  data.developer.role = "Pentadbir Sistem • Media / Digital • Guru Kelas 6 Iltizam";
+
+  Object.assign(data.stats, {
+    confirmedClassAssignments: 26,
+    activeWeekLabel: "Takwim 2027",
+    currentTerm: "Persediaan Sesi"
+  });
+
+  Object.assign(data.gateways.kurikulum, {
+    stat2Label: "Data PBD 2027:",
+    stat2Val: "Menunggu pengesahan"
+  });
+  Object.assign(data.gateways.hem, {
+    stat1Label: "Data APDM 2027:",
+    stat1Val: "Menunggu pengesahan"
+  });
+  Object.assign(data.gateways.koko, {
+    desc: "Pengurusan unit beruniform, kelab, sukan 1M1S, 4 Rumah Sukan 2027 dan Kejohanan Olahraga (KOT 27 / Sportsync).",
+    stat1Val: "Merah, Indigo, Biru, Kuning",
+    stat2Val: "Sportsync KOT 27"
+  });
+  Object.assign(data.gateways.petang, {
+    stat2Label: "Data Murid 2027:",
+    stat2Val: "Menunggu APDM"
+  });
+
+  data.studentDemographics.session = "2027";
+  data.studentDemographics.enrolmentPending = true;
+  data.studentDemographics.sumberData = "Senarai Guru Kelas Sesi Akademik 2027";
+  const cohorts = ["SATU", "DUA", "TIGA", "EMPAT", "LIMA", "ENAM"];
+  data.studentDemographics.coordinators = Object.fromEntries(cohorts.map((cohort, i) => [
+    `TAHUN ${cohort}`,
+    ["SALSABILA BINTI SHAHRUDDIN", "NORLINA BINTI BAGWAS", "MARINI BINTI LADI", "ROBIATUL AIDAWYAH BINTI ABDULLAH", "NUR IZZATUL SYAHIRAH BINTI MUSAKAR", "MOHAMMAD FIKREY BIN ABDUL GAPAR"][i]
+  ]));
+  data.studentDemographics.classList = [
+    classRow("TAHUN SATU", "MUMTAZ", "NUR FAEZAH BINTI BANTALANI", "nur-faezah-binti-bantalani"),
+    classRow("TAHUN SATU", "ILTIZAM", "NORIMAH BINTI JOYO REJO", "norimah-binti-joyo-rejo"),
+    classRow("TAHUN SATU", "JAYYID", "AINATUN NADHIRAH BINTI DHARMAWI", "ainatun-nadhirah-binti-dharmawi"),
+    classRow("TAHUN SATU", "KHOIR", "SALSABILA BINTI SHAHRUDDIN", "salsabila-binti-shahruddin"),
+    classRow("TAHUN SATU", "FATONAH", "NOOR SYAFIQAH NADHIRAH BINTI JAMALUDDIN", "noor-syafiqah-nadhirah-binti-jamaluddin"),
+    classRow("TAHUN SATU", "SIDDIQ", "ROSMINAH BINTI SAPAR", "rosminah-binti-sapar"),
+    classRow("TAHUN DUA", "MUMTAZ", "RASMAWATI BINTI TAUSE", "rasmawati-binti-tause"),
+    classRow("TAHUN DUA", "ILTIZAM", "JAINAH BINTI SULAIMAN", "jainah-binti-sulaiman"),
+    classRow("TAHUN DUA", "JAYYID", "NORLINA BINTI BAGWAS", "norlina-binti-bagwas"),
+    classRow("TAHUN DUA", "KHOIR", "FARIDAH BINTI SUNU", "faridah-binti-sunu"),
+    classRow("TAHUN TIGA", "MUMTAZ", "SITI JAWARA BINTI LUKMAN", "siti-jawara-binti-lukman"),
+    classRow("TAHUN TIGA", "ILTIZAM", "MOHAMMAD IKHWAN BIN ABDURAIS", "mohammad-ikhwan-bin-abdurais"),
+    classRow("TAHUN TIGA", "JAYYID", "MARINI BINTI LADI", "marini-binti-ladi"),
+    classRow("TAHUN TIGA", "KHOIR", "S.LILI BINTI LADI", "slili-binti-ladi"),
+    classRow("TAHUN EMPAT", "MUMTAZ", "HAMSIAH BINTI HAMID", "hamsiah-binti-hamid"),
+    classRow("TAHUN EMPAT", "ILTIZAM", "ROBIATUL AIDAWYAH BINTI ABDULLAH", "robiatul-aidawyah"),
+    classRow("TAHUN EMPAT", "JAYYID", "EVALORENNA BINTI LAMINSIN", "evalorenna-binti-laminsin"),
+    classRow("TAHUN EMPAT", "KHOIR", "WAN MUHAMAD YUSUF BIN WAN ABDUL AZIZ", "wan-muhamad-yusuf"),
+    classRow("TAHUN LIMA", "MUMTAZ", "NURUL ANISA BINTI SAPARUDIN", "nurul-anisa-binti-saparudin"),
+    classRow("TAHUN LIMA", "ILTIZAM", "NUR IZZATUL SYAHIRAH BINTI MUSAKAR", "default"),
+    classRow("TAHUN LIMA", "JAYYID", "NOZE BINTI TUKIJAN", "noze-binti-tukijan"),
+    classRow("TAHUN LIMA", "KHOIR", "MASTURAH BINTI TUDA", "masturah-binti-tuda"),
+    classRow("TAHUN ENAM", "MUMTAZ", "AG KU KEMAINDDRA BIN PG MOHD TAIB", "ag-ku-kemainddra-bin-pg-mohd-taib"),
+    classRow("TAHUN ENAM", "ILTIZAM", "MOHAMMAD FIKREY BIN ABDUL GAPAR", "mohammad-fikrey-bin-abdul-gapar"),
+    classRow("TAHUN ENAM", "JAYYID", "RINI BINTI DAUD", "rini-binti-daud"),
+    classRow("TAHUN ENAM", "KHOIR", "TANJANG BIN TURE", "tanjang-bin-ture")
+  ];
+
+  data.adminHierarchy2026.title = "CARTA ORGANISASI PENGURUSAN PENTADBIRAN SK RANGGU TAWAU TAHUN 2027";
+  data.adminHierarchy2026.year = "2027";
+  const ppm = data.adminHierarchy2026.leftWing.find((item) => item.portfolio.includes("PPM"));
+  if (ppm) {
+    ppm.extraOfficers = [
+      { name: "YENNY BINTI SANAUDI", photo: photo("yenny-binti-sanaudi") },
+      { name: "MISKA BINTI MARDIN", photo: photo("default") }
+    ];
+  }
+
+  Object.assign(data.curriculumHierarchy2026, {
+    title: "CARTA ORGANISASI KURIKULUM SK RANGGU TAWAU TAHUN 2027",
+    year: "2027"
+  });
+  const curriculumAssignments = {
+    "PUSAT SUMBER": ["BAJAM BINTI LADUNG", "bajam-binti-ladung"],
+    "INTERVENSI": ["NORIMAH BINTI JOYO REJO", "norimah-binti-joyo-rejo"],
+    "SEGAK": ["MOHAMMAD FIKREY BIN ABDUL GAPAR", "mohammad-fikrey-bin-abdul-gapar"]
+  };
+  data.curriculumHierarchy2026.unitKurikulum.forEach((unit) => {
+    const assignment = curriculumAssignments[unit.unit];
+    if (assignment) {
+      unit.officer = assignment[0];
+      unit.photo = photo(assignment[1]);
+    }
+    if (unit.unit === "PEPERIKSAAN DALAMAN") unit.unit = "PEPERIKSAAN DALAMAN / MATRIKS";
+  });
+  if (!data.curriculumHierarchy2026.unitKurikulum.some((unit) => unit.unit === "J-QAF")) {
+    data.curriculumHierarchy2026.unitKurikulum.push({
+      unit: "J-QAF",
+      officer: "SUNARTI BINTI TAPPA",
+      icon: "📗",
+      photo: photo("sunarti-binti-tappa")
+    });
+  }
+
+  data.hemHierarchy2026.title = "JAWATANKUASA PENGURUSAN HEM 2027";
+  data.hemHierarchy2026.setiausaha = "NORLINA BINTI BAGWAS";
+  data.hemHierarchy2026.penolongSetiausaha = "";
+  data.hemHierarchy2026.units = [
+    { id: "hem-disiplin", name: "Guru Disiplin", head: "SUNARTI BINTI TAPPA (K)", photo: photo("sunarti-binti-tappa"), icon: "🛡️", badge: "Disiplin", desc: "Pagi: Mohd Alfaizal bin Daud. Petang: Zamrie bin Omar Ali." },
+    { id: "hem-bantuan", name: "Penyelaras Bantuan", head: "AINATUN NADHIRAH BINTI DHARMAWI", photo: photo("ainatun-nadhirah-binti-dharmawi"), icon: "🤝", badge: "Bantuan", desc: "Penyelarasan keseluruhan bantuan murid sesi 2027." },
+    { id: "hem-kwapm", name: "Guru KWAPM", head: "EVALORENNA BINTI LAMINSIN (K)", photo: photo("evalorenna-binti-laminsin"), icon: "💳", badge: "KWAPM", desc: "Pagi: Rini binti Daud. Petang: Ainatun Nadhirah binti Dharmawi." },
+    { id: "hem-rmt", name: "Guru RMT", head: "NURUL ANISA BINTI SAPARUDIN (K)", photo: photo("nurul-anisa-binti-saparudin"), icon: "🍱", badge: "RMT", desc: "Pagi: Noze binti Tukijan. Petang: Marini binti Ladi." },
+    { id: "hem-bap", name: "Guru BAP", head: "SABRIAH @ HABIBAH BINTI ABDUL SABAR (K)", photo: photo("sabriah--habibah-binti-abdul-sabar"), icon: "💰", badge: "BAP", desc: "Pagi: Bajam binti Ladung. Petang: Siti Rabia binti Ibrahim." },
+    { id: "hem-mbpk", name: "Bantuan Elaun MBPK", head: "MUHAMADIAN BIN SUAIBU", photo: photo("muhamadian-bin-suaibu"), icon: "♿", badge: "MBPK", desc: "Penyelarasan bantuan elaun murid berkeperluan pendidikan khas." },
+    { id: "hem-susu", name: "Program Susu Sekolah", head: "FARIDAH BINTI SUNU (K)", photo: photo("faridah-binti-sunu"), icon: "🥛", badge: "Susu Sekolah", desc: "Pagi: Noze binti Tukijan. Petang: Marini binti Ladi." },
+    { id: "hem-pakaian", name: "Bantuan Pakaian Seragam & Alat Tulis", head: "JUNAID BIN NURDIN (K)", photo: photo("junaid-bin-nurdin"), icon: "🎒", badge: "Kebajikan", desc: "Pagi: Masturah binti Tuda dan Halim bin Bidi. Petang: Mohd Muemin bin Mohd Amin Japar." },
+    { id: "hem-spbt", name: "Guru SPBT", head: "MOHAMMAD IKHWAN BIN ABDURAIS (K)", photo: photo("mohammad-ikhwan-bin-abdurais"), icon: "📚", badge: "SPBT", desc: "Pagi: Ani binti Patola dan Tanjang bin Ture. Petang: Salsabila binti Shahruddin dan Noor Syafiqah Nadhirah binti Jamaluddin." },
+    { id: "hem-3k", name: "Penyelaras 3K", head: "NORIMAH BINTI JOYO REJO", photo: photo("norimah-binti-joyo-rejo"), icon: "🦺", badge: "3K", desc: "Penyelarasan keselamatan, keceriaan dan kesihatan sekolah." },
+    { id: "hem-keselamatan", name: "Guru Keselamatan", head: "ZAMRIE BIN OMAR ALI (K)", photo: photo("zamrie-bin-omar-ali"), icon: "🚨", badge: "Keselamatan", desc: "Pagi: Roni bin Bacho. Petang: Mohammad Ikhwan bin Abdurais." },
+    { id: "hem-keceriaan", name: "Guru Keceriaan", head: "HALIM BIN BIDI", headLabel: "Pagi", photo: photo("halim-bin-bidi"), icon: "🌿", badge: "Keceriaan", desc: "Petang: Rosminah binti Sapar." },
+    { id: "hem-kesihatan", name: "Guru Kesihatan", head: "NUR FAEZAH BINTI BANTALANI (K)", photo: photo("nur-faezah-binti-bantalani"), icon: "🩺", badge: "Kesihatan", desc: "Pagi: Hamsiah binti Hamid. Petang: Ruhaya binti Ahmad." },
+    { id: "hem-ppda", name: "Guru PPDa", head: "SITI JAWARA BINTI LUKMAN (K)", photo: photo("siti-jawara-binti-lukman"), icon: "🚭", badge: "PPDa", desc: "Pagi: Rosidian bin Idris. Petang: Siti Rabia binti Ibrahim." },
+    { id: "hem-tingkatan-1", name: "Penyelaras Tingkatan 1", head: "AG KU KEMAINDDRA BIN PG MOHD TAIB (K)", photo: photo("ag-ku-kemainddra-bin-pg-mohd-taib"), icon: "🎓", badge: "Tingkatan 1", desc: "Dibantu oleh semua guru kelas Tahun 6." },
+    { id: "hem-kantin", name: "Guru Kantin", head: "RINI BINTI DAUD", headLabel: "Pagi", photo: photo("rini-binti-daud"), icon: "🍽️", badge: "Kantin", desc: "Petang: Jainah binti Sulaiman." },
+    { id: "hem-ubk", name: "Guru UBK", head: "SITI NAURIN FADZILAH BINTI JALAL", headLabel: "Pagi", photo: photo("siti-naurin-fadzilah-binti-jalal"), icon: "💬", badge: "UBK", desc: "Petang: Darmawati binti Lokkong." },
+    { id: "hem-pibks", name: "Guru PIBKS", head: "MARIANA BINTI KASSIM", photo: photo("mariana-binti-kassim"), icon: "🏫", badge: "PIBKS", desc: "Jaringan ibu bapa, komuniti dan pihak swasta." }
+  ];
+
+  const houseData = [
+    { id: "Merah", name: "Rumah Merah", color: "#df3f47", badgeColor: "rose", motto: "Semangat Juang Membara", teachers: ["ANI BINTI PATOLA", "FARIDAH BINTI SUNU", "MARINI BINTI LADI", "MOHD MUEMIN BIN MOHD AMIN JAPAR", "MUHAMADIAN BIN SUAIBU", "NURUL ANISA BINTI SAPARUDIN", "RAHMATIA BINTI MOHAMAD", "ROSMINAH BINTI SAPAR", "SUNARTI BINTI TAPPA", "WAN MUHAMAD YUSUF BIN WAN ABDUL AZIZ"] },
+    { id: "Indigo", name: "Rumah Indigo", color: "#4f46e5", badgeColor: "indigo", motto: "Tekad, Disiplin, Kejayaan", teachers: ["AINATUN NADHIRAH BINTI DHARMAWI", "ASMADI BIN LAJJAKASI", "HAMSIAH BINTI HAMID", "HASNAN BIN MAT ZIN", "JUNAID BIN NURDIN", "MARIANA BINTI KASSIM", "NOOR SYAFIQAH NADHIRAH BINTI JAMALUDDIN", "NORIMAH BINTI JOYO REJO", "NUR IZZATUL SYAHIRAH BINTI MUSAKAR", "ROBIATUL AIDAWYAH BINTI ABDULLAH", "SITI JAWARA BINTI LUKMAN"] },
+    { id: "Biru", name: "Rumah Biru", color: "#246bfd", badgeColor: "blue", motto: "Gagah Perkasa Di Gelanggang", teachers: ["DARMAWATI BTE LOKKONG", "HALIM BIN BIDI", "MOHAMMAD IKHWAN BIN ABDURAIS", "NORLINA BINTI BAGWAS", "NOZE BINTI TUKIJAN", "RINI BINTI DAUD", "RONI BIN BACHO", "RUHAYA BINTI AHMAD", "SITI NAURIN FADZILAH BINTI JALAL", "SITI RABIA BINTI IBRAHIM", "YUSNI BINTI WAHJUDIN"] },
+    { id: "Kuning", name: "Rumah Kuning", color: "#e5ad00", badgeColor: "amber", motto: "Menyinari Arena Kejayaan", teachers: ["AG KU KEMAINDDRA BIN PG MOHD TAIB", "BAJAM BINTI LADUNG", "JAINAH BINTI SULAIMAN", "MASTURAH BINTI TUDA", "MOHAMMAD FIKREY BIN ABDUL GAPAR", "NUR FAEZAH BINTI BANTALANI", "RASMAWATI BINTI TAUSE", "SABRIAH @ HABIBAH BINTI ABDUL SABAR", "SALSABILA BINTI SHAHRUDDIN", "TANJANG BIN TURE", "WAFA FARHANA BINTI ABD KADIR", "ZAMRIE BIN OMAR ALI"] }
+  ];
+  data.kokoHierarchy2026.title = "CARTA ORGANISASI UNIT KOKURIKULUM 2027";
+  data.kokoHierarchy2026.sportHouses = houseData.map((house) => ({
+    name: house.name,
+    color: house.badgeColor,
+    hex: house.color,
+    head: "Penyelaras rumah akan ditetapkan",
+    photo: photo("default"),
+    motto: house.motto,
+    teachersCount: house.teachers.length,
+    standing: "—",
+    points: 0
+  }));
+
+  Object.assign(data.sportsyncKOT26, {
+    title: "SK RANGGU SPORTSYNC (KOT 27)",
+    year: "2027",
+    referenceUrl: "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027"
+  });
+  data.sportsyncKOT26.houses = houseData.map((house) => ({
+    ...house,
+    leadTeacher: "Penyelaras rumah akan ditetapkan",
+    leadPhoto: photo("default"),
+    gold: 0,
+    silver: 0,
+    bronze: 0,
+    fourth: 0,
+    points: 0,
+    standing: "—",
+    status: "PERSIAPAN SESI 2027"
+  }));
+  data.sportsyncKOT26.awards.forEach((award) => {
+    award.cohort = award.cohort.replace("2026", "2027");
+    award.achievements = "Menunggu pengumuman rasmi kejohanan sesi 2027.";
+  });
+
+  data.petangHierarchy2026.title = "CARTA PENGURUSAN SESI PERSEKOLAHAN PETANG 2027";
+
+  const classAssignments = Object.fromEntries(
+    data.studentDemographics.classList.map((item) => {
+      const year = cohorts.indexOf(item.tahun.replace("TAHUN ", "")) + 1;
+      const className = item.kelas[0] + item.kelas.slice(1).toLowerCase();
+      return [item.guru, `${year} ${className}`];
+    })
+  );
+  data.staffList.forEach((member) => {
+    if (member.name === "ROBIATUL AIDAWYAH") member.name = "ROBIATUL AIDAWYAH BINTI ABDULLAH";
+    member.classAssigned = classAssignments[member.name] || null;
+    member.role = member.role.split(" • ").filter((role) => !/^Guru Kelas\b/i.test(role)).join(" • ");
+    if (member.classAssigned) member.role = [`Guru Kelas ${member.classAssigned}`, member.role].filter(Boolean).join(" • ");
+    if (!member.role) member.role = "Guru";
+  });
+  data.staffList.push(
+    { id: 61, name: "NUR IZZATUL SYAHIRAH BINTI MUSAKAR", role: "Guru Kelas 5 Iltizam", type: "PPP", category: "Guru Kelas", tier: 3, photo: photo("default"), classAssigned: "5 Iltizam", isActive: true, status: "Aktif" },
+    { id: 62, name: "RAHMATIA BINTI MOHAMAD", role: "Guru", type: "PPP", category: "Guru", tier: 4, photo: photo("default"), classAssigned: null, isActive: true, status: "Aktif" },
+    { id: 63, name: "MISKA BINTI MARDIN", role: "Pembantu Pengurusan Murid (PPM)", type: "AKP", category: "Anggota Kumpulan Pelaksana", tier: 4, photo: photo("default"), classAssigned: null, isActive: true, status: "Aktif" }
+  );
+
+  data.announcements = [
+    { id: "ann-2027-1", title: "Senarai Guru Kelas dan Jawatankuasa Pengurusan HEM 2027", date: "2026-12-03", priority: "Tinggi", category: "HEM • Persediaan 2027", author: "Pentadbiran SK Ranggu", content: "Senarai 26 guru kelas Tahun 1 hingga Tahun 6 serta 18 portfolio Jawatankuasa Pengurusan HEM telah dikemas kini berdasarkan dokumen rasmi sesi 2027." },
+    { id: "ann-2027-2", title: "Carta Organisasi Pentadbiran dan Kurikulum 2027", date: "2026-12-03", priority: "Penting", category: "Pentadbiran • Kurikulum", author: "Pentadbiran SK Ranggu", content: "Carta digital pentadbiran dan kurikulum dikemas kini berdasarkan carta organisasi 2027." },
+    { id: "ann-2027-3", title: "Pembahagian Rumah Sukan Guru 2027", date: "2026-12-03", priority: "Penting", category: "Kokurikulum • Sukan", author: "Unit Kokurikulum SK Ranggu", content: "Pembahagian 44 guru kepada Rumah Merah, Indigo, Biru dan Kuning telah diselaraskan untuk persediaan aktiviti sukan 2027." }
+  ];
+  data.dutyTeachers = [];
+  data.takwim = [];
+
+  data.socialLinks.forEach((item) => {
+    if (item.id === "soc-sportsync") {
+      item.name = "Portal Kejohanan Olahraga SK Ranggu (KOT 27)";
+      item.url = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027";
+      item.badge = "KOT 2027";
+    }
+  });
+  [...data.externalPortals, ...data.portalLinks].forEach((item) => {
+    if (item.id && item.id.includes("sportsync")) {
+      item.url = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027";
+      item.name = "SK Ranggu SportSync KOT 27";
+    }
+  });
+
+  return data;
+}
+
+apply2027OfficialUpdates(DEFAULT_SYSTEM_DATA);
 DEFAULT_SYSTEM_DATA.takwimEvents = DEFAULT_SYSTEM_DATA.takwim;
 
-const CURRENT_STORAGE_KEY = "SK_RANGGU_DASHBOARD_DATA_V28";
+const CURRENT_STORAGE_KEY = "SK_RANGGU_DASHBOARD_DATA_V29";
 
 function getStoredData() {
   try {
-    // Purge semua cache versi lapuk (V1 sehingga V27)
-    for (let i = 1; i <= 27; i++) {
-      try { localStorage.removeItem(`SK_RANGGU_DASHBOARD_DATA_V${i}`); } catch(e){}
-    }
-    try { localStorage.removeItem("SK_RANGGU_DASHBOARD_DATA"); } catch(e){}
-
     const stored = localStorage.getItem(CURRENT_STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored);
@@ -2457,7 +2676,7 @@ function getStoredData() {
         parsed.school.name = DEFAULT_SYSTEM_DATA.school.name;
         parsed.school.address = DEFAULT_SYSTEM_DATA.school.address;
         parsed.school.motto = DEFAULT_SYSTEM_DATA.school.motto;
-        parsed.school.academicSession = "Sesi Persekolahan 2026";
+        parsed.school.academicSession = "Sesi Persekolahan 2027";
         parsed.school.infografikEnrolmen = DEFAULT_SYSTEM_DATA.school.infografikEnrolmen;
         parsed.school.logoSchool = DEFAULT_SYSTEM_DATA.school.logoSchool;
         parsed.school.logoKpm = DEFAULT_SYSTEM_DATA.school.logoKpm;
@@ -2508,11 +2727,6 @@ function getStoredData() {
               s.status = "Bersara / Pencen";
             }
           });
-        }
-        if (parsed.stats) {
-          parsed.stats.totalTeachers = 52;
-          parsed.stats.totalAllStaff = 58;
-          parsed.stats.retiredStaff = 2;
         }
       }
       return parsed;
