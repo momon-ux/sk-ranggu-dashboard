@@ -65,7 +65,7 @@
 
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="css/style.css?v=20271203_v2">
+  <link rel="stylesheet" href="css/style.css?v=20271203_v3">
   <script>
     // Pastikan Safari & pelayar memuatkan favicon SK Ranggu terkini tanpa terkesan cache lama
     (function() {
@@ -135,8 +135,8 @@
 
   <!-- =========================================================================
        KEPALA UTAMA EKSEKUTIF (SEIMBANG & RESPONSIF DI SEMUA PERANTI)
-       Mobile: Logo KPM (Kiri) & Logo SK Ranggu (Kanan) Sebaris di Baris Atas
-       Desktop: 3 Lajur Eksekutif (Kiri: KPM | Tengah: Papan Induk | Kanan: SK Ranggu)
+       Mobile: Lencana Rasmi SK Ranggu di Tengah Atas Tajuk
+       Desktop: Lencana Rasmi SK Ranggu & Identiti Papan Induk Utama
        ========================================================================= -->
   <header class="bg-prestige-hero text-white py-6 md:py-8 px-4 sm:px-6 border-b-2 border-gold-500/40 shadow-xl relative overflow-hidden">
     <!-- Corak pencahayaan latar belakang halus -->
@@ -145,24 +145,17 @@
     <div class="max-w-7xl mx-auto relative z-10">
 
       <!-- =========================================================================
-           PAPARAN DESKTOP: 3 LAJUR SEIMBANG & PADAT
+           PAPARAN DESKTOP: LENCANA RASMI SK RANGGU & IDENTITI UTAMA
            ========================================================================= -->
-      <div class="school-hero-desktop hidden lg:grid items-center gap-4 xl:gap-6">
-        
-        <!-- KIRI: LENCANA KPM (CUTOUT KEMAS) -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-20 h-20 xl:w-24 xl:h-24 shrink-0 flex items-center justify-center">
-            <img src="assets/logo-kpm-cutout.png?v=20261008_v30" alt="Logo KPM" class="kpm-logo-img w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
-          </div>
-          <div class="text-left">
-            <div class="text-xs font-black text-amber-300 tracking-wider uppercase">KPM MALAYSIA</div>
-            <div class="text-[10px] text-slate-200 font-medium">Jabatan Pendidikan Negeri Sabah</div>
-            <div class="text-[10px] text-slate-300 font-medium">PPD Tawau • Zon Balung</div>
-          </div>
+      <div class="school-hero-desktop hidden lg:flex items-center justify-center gap-6 xl:gap-8">
+
+        <!-- LENCANA RASMI SK RANGGU -->
+        <div class="shrink-0 flex items-center justify-center">
+          <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" width="466" height="600" class="school-logo-img school-crest school-crest--desktop" fetchpriority="high">
         </div>
 
-        <!-- TENGAH: IDENTITI PAPAN INDUK UTAMA SEKOLAH -->
-        <div class="text-center min-w-0 px-2">
+        <!-- IDENTITI PAPAN INDUK UTAMA SEKOLAH -->
+        <div class="text-left min-w-0">
           <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-bold text-amber-300 mb-1.5 shadow-xs">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             PAPAN INDUK UTAMA PENGURUSAN SEKOLAH
@@ -176,7 +169,7 @@
             Peti Surat 842, 91008 Tawau, Sabah • Kod Sekolah: <span class="font-mono text-amber-300 font-bold school-code-text">XBA3037</span>
           </p>
 
-          <div class="mt-2.5 flex items-center justify-center gap-2 flex-wrap text-[10px]">
+          <div class="mt-2.5 flex items-center gap-2 flex-wrap text-[10px]">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 font-bold tracking-wide school-motto-text">
               "BERUSAHA • BERILMU • BERBAKTI"
             </span>
@@ -184,53 +177,28 @@
               Sesi Persekolahan 2027
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">
+              Gred A Luar Bandar (XBA3037)
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">
               4 Bahagian Pengurusan Induk
             </span>
           </div>
         </div>
 
-        <!-- KANAN: LENCANA SK RANGGU (CUTOUT KEMAS) -->
-        <div class="flex items-center justify-end gap-2 xl:gap-3 min-w-0">
-          <div class="text-right">
-            <div class="text-xs font-black text-amber-300 tracking-wider uppercase">SK RANGGU TAWAU</div>
-            <div class="text-[10px] text-slate-200 font-medium">Peti Surat 842, 91008 Tawau</div>
-            <div class="text-[10px] text-emerald-300 font-bold">Gred A Luar Bandar (XBA3037)</div>
-          </div>
-          <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" width="466" height="600" class="school-logo-img school-crest school-crest--desktop" fetchpriority="high">
-        </div>
-
       </div>
 
       <!-- =========================================================================
-           PAPARAN TELEFON & TABLET: LOGO SEBARIS DI ATAS, TAJUK DI BAWAH
+           PAPARAN TELEFON & TABLET: LENCANA DI TENGAH ATAS, TAJUK DI BAWAH
            ========================================================================= -->
       <div class="lg:hidden flex flex-col items-center gap-3">
         
-        <!-- BARIS ATAS MOBILE: LOGO KPM (KIRI) & LOGO SKRG (KANAN) SEBARIS CUTOUT -->
-        <div class="flex items-center justify-between w-full px-2">
-          <!-- Logo KPM Cutout -->
-          <div class="flex items-center gap-2">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
-              <img src="assets/logo-kpm-cutout.png?v=20261008_v30" alt="Logo KPM" class="kpm-logo-img w-full h-full object-contain filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]">
-            </div>
-            <div class="text-left leading-tight">
-              <span class="text-[11px] font-black text-amber-300 uppercase block">KPM</span>
-              <span class="text-[9px] text-slate-200 block">PPD Tawau</span>
-            </div>
-          </div>
-
-          <!-- Logo SK Ranggu Cutout -->
-          <div class="flex items-center gap-2">
-            <div class="text-right leading-tight">
-              <span class="text-[11px] font-black text-amber-300 uppercase block">SK RANGGU</span>
-              <span class="text-[9px] text-emerald-300 block font-bold">XBA3037</span>
-            </div>
-            <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" width="466" height="600" class="school-logo-img school-crest school-crest--compact" fetchpriority="high">
-          </div>
+        <!-- BARIS ATAS MOBILE: LENCANA RASMI SK RANGGU -->
+        <div class="flex items-center justify-center w-full px-2">
+          <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" width="466" height="600" class="school-logo-img school-crest school-crest--compact" fetchpriority="high">
         </div>
 
         <!-- BARIS BAWAH MOBILE: TAJUK UTAMA DI TENGAH -->
-        <div class="text-center w-full px-1 mt-1">
+        <div class="text-center w-full px-1">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold text-amber-300 mb-1 shadow-xs">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             PAPAN INDUK UTAMA PENGURUSAN
@@ -1850,8 +1818,8 @@
             <p class="text-xs text-slate-500 mt-0.5">Kemaskini identiti rasmi, alamat surat-menyurat dan logo sekolah.</p>
           </div>
 
-          <!-- LOGO SEKOLAH & KPM UPLOAD -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <!-- LOGO SEKOLAH UPLOAD -->
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
             <!-- LOGO SK RANGGU -->
             <div class="space-y-2 text-xs">
               <span class="font-bold text-slate-800 block">Lencana / Logo SK Ranggu:</span>
@@ -1862,20 +1830,6 @@
                 <div class="space-y-1.5 flex-1 min-w-0">
                   <input type="file" id="admSchoolLogoFile" accept="image/*" class="text-[11px] p-1 border rounded-lg bg-white w-full" onchange="handleSchoolLogoUpload(event, 'school')">
                   <input type="text" id="admSchoolLogoUrl" placeholder="Atau pautan URL logo (https://...)" class="w-full p-1.5 border rounded-lg bg-white text-[11px] font-mono" oninput="handleSchoolLogoUrlInput(event, 'school')">
-                </div>
-              </div>
-            </div>
-
-            <!-- LOGO KPM -->
-            <div class="space-y-2 text-xs">
-              <span class="font-bold text-slate-800 block">Logo Rasmi KPM:</span>
-              <div class="flex items-center gap-3">
-                <div class="w-16 h-16 rounded-xl bg-slate-100 p-1 border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
-                  <img id="admKpmLogoPreview" src="assets/logo-kpm-cutout.png?v=20261008_v30" alt="Logo KPM" class="w-full h-full object-contain">
-                </div>
-                <div class="space-y-1.5 flex-1 min-w-0">
-                  <input type="file" id="admKpmLogoFile" accept="image/*" class="text-[11px] p-1 border rounded-lg bg-white w-full" onchange="handleSchoolLogoUpload(event, 'kpm')">
-                  <input type="text" id="admKpmLogoUrl" placeholder="Atau pautan URL logo (https://...)" class="w-full p-1.5 border rounded-lg bg-white text-[11px] font-mono" oninput="handleSchoolLogoUrlInput(event, 'kpm')">
                 </div>
               </div>
             </div>
@@ -2674,13 +2628,9 @@
   <div id="systemMaintenanceOverlay" class="fixed inset-0 z-[9999] bg-gradient-to-b from-royal-950 via-slate-900 to-royal-950 text-white hidden flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto" style="display: none;">
     <div class="max-w-xl w-full mx-auto my-auto text-center space-y-6 py-8 px-4 animate-fadeIn">
       
-      <!-- LOGO RASMI GANDINGAN CUTOUT KPM & SK RANGGU -->
-      <div class="flex items-center justify-center gap-4 sm:gap-6">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
-          <img src="assets/logo-kpm-cutout.png?v=20261008_v30" alt="Logo KPM" class="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
-        </div>
-        <div class="h-10 w-px bg-white/20"></div>
-        <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+      <!-- LENCANA RASMI SK RANGGU -->
+      <div class="flex items-center justify-center">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
           <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" class="school-logo-img w-full h-full object-contain">
         </div>
       </div>
@@ -2761,10 +2711,10 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=20271203_v2"></script>
+  <script src="js/data.js?v=20271203_v3"></script>
   <script src="js/sheets.js?v=20271203_v1"></script>
   <script src="js/admin.js?v=20271203_v1"></script>
-  <script src="js/app.js?v=20271203_v2"></script>
+  <script src="js/app.js?v=20271203_v3"></script>
 
 </body>
 </html>

@@ -301,7 +301,8 @@ dialog.hidden,
 }
 
 .school-hero-desktop {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  max-width: 64rem;
+  margin-inline: auto;
 }
 
 .school-crest {

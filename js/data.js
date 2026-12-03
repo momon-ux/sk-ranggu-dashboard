@@ -29,8 +29,7 @@ const DEFAULT_SYSTEM_DATA = {
     vision: "Kecemerlangan Dalam Semua Aspek Pendidikan",
     mission: "Melestarikan Sistem Pendidikan Yang Berkualiti Untuk Membangunkan Potensi Individu Bagi Memenuhi Aspirasi Negara",
     establishedYear: 1973,
-    academicSession: "Sesi Persekolahan 2026",
-    logoKpm: "assets/logo-kpm-cutout.png?v=20261008_v30",
+    academicSession: "Sesi Persekolahan 2027",
     logoSchool: "assets/skrg.png?v=20271203_v2",
     posterCarta: "assets/carta-organisasi-2026.png",
     posterKurikulum: "assets/carta-organisasi-kurikulum-2026.png",
@@ -2679,7 +2678,6 @@ function getStoredData() {
         parsed.school.academicSession = "Sesi Persekolahan 2027";
         parsed.school.infografikEnrolmen = DEFAULT_SYSTEM_DATA.school.infografikEnrolmen;
         parsed.school.logoSchool = DEFAULT_SYSTEM_DATA.school.logoSchool;
-        parsed.school.logoKpm = DEFAULT_SYSTEM_DATA.school.logoKpm;
       }
       if (parsed) {
         if (!parsed.gateways) parsed.gateways = DEFAULT_SYSTEM_DATA.gateways;

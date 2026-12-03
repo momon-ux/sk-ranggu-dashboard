@@ -600,11 +600,6 @@ function renderSchoolHeader() {
   document.querySelectorAll(".school-logo-img").forEach((el) => {
     if (el.getAttribute("src") !== crestUrl) el.src = crestUrl;
   });
-  if (s.kpmLogoUrl && !s.kpmLogoUrl.includes("logo-kpm.svg")) {
-    document.querySelectorAll(".kpm-logo-img").forEach(el => el.src = s.kpmLogoUrl);
-  } else {
-    document.querySelectorAll(".kpm-logo-img").forEach(el => el.src = "assets/logo-kpm-cutout.png?v=20261008_v30");
-  }
 
   // Refresh favicon untuk Safari dan Chrome
   refreshFavicon();
@@ -3212,12 +3207,9 @@ function loadAdminFormData() {
   setVal("admSchoolMotto", s.motto);
   setVal("admSchoolSession", s.academicSession);
   setVal("admSchoolLogoUrl", s.logoUrl || "");
-  setVal("admKpmLogoUrl", s.kpmLogoUrl || "");
 
   const logoPreview = document.getElementById("admSchoolLogoPreview");
   if (logoPreview) logoPreview.src = getSchoolCrestUrl(s);
-  const kpmPreview = document.getElementById("admKpmLogoPreview");
-  if (kpmPreview && s.kpmLogoUrl) kpmPreview.src = s.kpmLogoUrl;
 
   // 2. Guru Bertugas
   setVal("admDutyWeek", dt.weekNumber || 28);
@@ -3658,11 +3650,6 @@ window.handleSchoolLogoUpload = function(event, type) {
       if (prev) prev.src = dataUrl;
       const urlIn = document.getElementById("admSchoolLogoUrl");
       if (urlIn) urlIn.value = dataUrl;
-    } else {
-      const prev = document.getElementById("admKpmLogoPreview");
-      if (prev) prev.src = dataUrl;
-      const urlIn = document.getElementById("admKpmLogoUrl");
-      if (urlIn) urlIn.value = dataUrl;
     }
   };
   reader.readAsDataURL(file);
@@ -3672,9 +3659,6 @@ window.handleSchoolLogoUrlInput = function(event, type) {
   const val = event.target.value.trim();
   if (type === "school") {
     const prev = document.getElementById("admSchoolLogoPreview");
-    if (prev && val) prev.src = val;
-  } else {
-    const prev = document.getElementById("admKpmLogoPreview");
     if (prev && val) prev.src = val;
   }
 };
@@ -3690,8 +3674,7 @@ window.saveSchoolProfileFromAdmin = function() {
     email: getVal("admSchoolEmail"),
     motto: getVal("admSchoolMotto"),
     academicSession: getVal("admSchoolSession"),
-    logoUrl: getVal("admSchoolLogoUrl") || null,
-    kpmLogoUrl: getVal("admKpmLogoUrl") || null
+    logoUrl: getVal("admSchoolLogoUrl") || null
   };
 
   window.adminManager.updateSchoolProfile(updated);
