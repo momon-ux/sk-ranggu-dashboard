@@ -31,7 +31,7 @@ const DEFAULT_SYSTEM_DATA = {
     establishedYear: 1973,
     academicSession: "Sesi Persekolahan 2026",
     logoKpm: "assets/logo-kpm-cutout.png?v=20261008_v30",
-    logoSchool: "assets/logo-skrg-cutout.png?v=20261008_v30",
+    logoSchool: "assets/skrg.png?v=20271203_v2",
     posterCarta: "assets/carta-organisasi-2026.png",
     posterKurikulum: "assets/carta-organisasi-kurikulum-2026.png",
     infografikEnrolmen: "assets/infografik-enrolmen-5okt2026.png"

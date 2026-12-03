@@ -300,6 +300,26 @@ dialog.hidden,
   filter: none;
 }
 
+.school-hero-desktop {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.school-crest {
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgb(15 43 89 / 18%));
+}
+
+.school-crest--desktop {
+  height: clamp(9rem, 12vw, 10rem);
+}
+
+.school-crest--compact {
+  height: clamp(5.75rem, 25vw, 6.75rem);
+}
+
 .theme-2027-light .nav-glass {
   background: rgba(255, 255, 255, 0.94);
   border-color: #bae6fd;

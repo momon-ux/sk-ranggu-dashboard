@@ -596,11 +596,10 @@ function renderSchoolHeader() {
   document.querySelectorAll(".school-motto-text").forEach(el => el.textContent = `"${s.motto.toUpperCase()}"`);
   document.querySelectorAll(".school-session-text").forEach(el => el.textContent = s.academicSession);
 
-  if (s.logoUrl && !s.logoUrl.includes("skrg.png") && !s.logoUrl.includes("skrg.jpeg")) {
-    document.querySelectorAll(".school-logo-img").forEach(el => el.src = s.logoUrl);
-  } else {
-    document.querySelectorAll(".school-logo-img").forEach(el => el.src = "assets/logo-skrg-cutout.png?v=20261008_v30");
-  }
+  const crestUrl = getSchoolCrestUrl(s);
+  document.querySelectorAll(".school-logo-img").forEach((el) => {
+    if (el.getAttribute("src") !== crestUrl) el.src = crestUrl;
+  });
   if (s.kpmLogoUrl && !s.kpmLogoUrl.includes("logo-kpm.svg")) {
     document.querySelectorAll(".kpm-logo-img").forEach(el => el.src = s.kpmLogoUrl);
   } else {
@@ -609,6 +608,12 @@ function renderSchoolHeader() {
 
   // Refresh favicon untuk Safari dan Chrome
   refreshFavicon();
+}
+
+function getSchoolCrestUrl(school) {
+  const configured = school.logoUrl?.trim();
+  const legacyLogo = /(?:^|\/)(?:skrg\.(?:png|jpe?g)|logo-skrg-(?:cutout|3d)\.png)(?:[?#]|$)/i;
+  return configured && !legacyLogo.test(configured) ? configured : window.SKR_DEFAULT_DATA.school.logoSchool;
 }
 
 function refreshFavicon() {
@@ -3210,7 +3215,7 @@ function loadAdminFormData() {
   setVal("admKpmLogoUrl", s.kpmLogoUrl || "");
 
   const logoPreview = document.getElementById("admSchoolLogoPreview");
-  if (logoPreview && s.logoUrl) logoPreview.src = s.logoUrl;
+  if (logoPreview) logoPreview.src = getSchoolCrestUrl(s);
   const kpmPreview = document.getElementById("admKpmLogoPreview");
   if (kpmPreview && s.kpmLogoUrl) kpmPreview.src = s.kpmLogoUrl;
 
@@ -4364,7 +4369,7 @@ function initPwaServiceWorker() {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker
-        .register("./sw.js?v=20271203_v1")
+        .register("./sw.js?v=20271203_v2")
         .then((reg) => {
           console.log("PWA Service Worker SK Ranggu V25 didaftarkan:", reg.scope);
           // Paksa semak versi terkini serta-merta

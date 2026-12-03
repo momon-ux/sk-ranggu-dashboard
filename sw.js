@@ -1,6 +1,6 @@
 // Service Worker Rasmi SK Ranggu PWA
-// Versi: 20271203_v1_sesi_2027_tema_cerah
-const CACHE_NAME = 'sk-ranggu-pwa-v31-sesi-2027-light';
+// Versi: 20271203_v2_lencana_rasmi
+const CACHE_NAME = 'sk-ranggu-pwa-v32-lencana-rasmi';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -10,7 +10,7 @@ const ASSETS_TO_CACHE = [
   './manifest-suis.json',
   './favicon.ico',
   './assets/logo-kpm-cutout.png',
-  './assets/logo-skrg-cutout.png',
+  './assets/skrg.png?v=20271203_v2',
   './assets/logo-pwa.png',
   './assets/logo-suis.png',
   './assets/pwa/icon-192.png',
@@ -30,11 +30,11 @@ const ASSETS_TO_CACHE = [
   './assets/suis/favicon-32.png',
   './assets/suis/favicon-64.png',
   './assets/suis/favicon.ico',
-  './js/data.js?v=20271203_v1',
+  './js/data.js?v=20271203_v2',
   './js/sheets.js?v=20271203_v1',
   './js/admin.js?v=20271203_v1',
-  './js/app.js?v=20271203_v1',
-  './css/style.css?v=20271203_v1'
+  './js/app.js?v=20271203_v2',
+  './css/style.css?v=20271203_v2'
 ];
 
 self.addEventListener('install', (event) => {
