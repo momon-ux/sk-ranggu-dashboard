@@ -473,9 +473,9 @@ function renderGateways() {
               </button>
             </div>
           ` : k === 'koko' ? `
-            <button type="button" onclick="event.stopPropagation(); window.openKotPreviewModal('dashboard')" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer" title="Buka Portal Sportsync KOT 26">
+            <button type="button" onclick="event.stopPropagation(); window.openKotPreviewModal('dashboard')" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer" title="Buka Portal Sportsync KOT 27">
               <span>🏆</span>
-              <span>Portal Sportsync KOT 26</span>
+              <span>Portal Sportsync KOT 27</span>
             </button>
           ` : ''}
         </div>
@@ -641,26 +641,20 @@ function refreshFavicon() {
    ========================================================================== */
 function renderExecutiveStats() {
   const stats = window.SKR_DATA.stats || {};
-  const staff = window.SKR_DATA.staffList || [];
-  const activeStaff = staff.filter(s => s.isActive !== false && s.status !== "Nyahaktif" && s.status !== "Bersara / Pencen");
-  const activeTeachers = activeStaff.filter(s => s.type !== "AKP");
-  const activeAkp = activeStaff.filter(s => s.type === "AKP");
-  
-  const elTeachers = document.getElementById("statTotalTeachers");
-  const elTeachersBreakdown = document.getElementById("statTeachersBreakdown");
+  const houses = window.SKR_DATA.sportsyncKOT26?.houses || [];
+  const elTeachers = document.getElementById("statAssignedSportsTeachers");
   const elStudents = document.getElementById("statTotalStudents");
   const elClasses = document.getElementById("statTotalClasses");
   const elCommittees = document.getElementById("statTotalCommittees");
   const elPbd = document.getElementById("statPbdPercent");
   const elWeek = document.getElementById("statActiveWeek");
 
-  if (elTeachers) elTeachers.textContent = activeStaff.length || stats.totalAllStaff || 58;
-  if (elTeachersBreakdown) elTeachersBreakdown.textContent = `${activeTeachers.length || 52} Guru + ${activeAkp.length || 6} AKP`;
-  if (elStudents) elStudents.textContent = stats.totalStudents || 890;
-  if (elClasses) elClasses.textContent = `${stats.totalClasses || 27} Kelas`;
+  if (elTeachers) elTeachers.textContent = houses.reduce((count, house) => count + (house.teachers?.length || 0), 0);
+  if (elStudents) elStudents.textContent = window.SKR_DATA.studentDemographics?.enrolmentPending ? "Menunggu APDM" : (stats.totalStudents ?? "Menunggu APDM");
+  if (elClasses) elClasses.textContent = `${stats.confirmedClassAssignments ?? 26} Guru Kelas`;
   if (elCommittees) elCommittees.textContent = stats.totalCommittees || 12;
   if (elPbd) elPbd.textContent = `${stats.pbdMasteryPercent}%`;
-  if (elWeek) elWeek.textContent = `Minggu ${stats.activeWeek}`;
+  if (elWeek) elWeek.textContent = stats.activeWeekLabel || `Minggu ${stats.activeWeek}`;
 }
 
 /* ==========================================================================
@@ -831,6 +825,12 @@ function renderClassListGrid(cohortFilter = "Semua") {
   if (!d || !d.classList) return;
 
   let filtered = d.classList;
+  const coordinator = document.getElementById("classCoordinator");
+  if (coordinator) {
+    const name = d.coordinators?.[cohortFilter];
+    coordinator.textContent = name ? `Penyelaras tahun: ${name}` : "";
+    coordinator.classList.toggle("hidden", !name);
+  }
   if (cohortFilter !== "Semua") {
     filtered = filtered.filter(c => c.tahun === cohortFilter);
   }
@@ -861,7 +861,7 @@ function renderClassListGrid(cohortFilter = "Semua") {
           </div>
         </div>
 
-        <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+        ${Number.isFinite(c.total) ? `<div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
           <div class="font-extrabold text-royal-900 text-sm">
             ${c.total} <span class="text-[10px] font-normal text-slate-500">Orang</span>
           </div>
@@ -869,7 +869,7 @@ function renderClassListGrid(cohortFilter = "Semua") {
             <span class="text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">👦 ${c.lelaki}</span>
             <span class="text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">👧 ${c.perempuan}</span>
           </div>
-        </div>
+        </div>` : `<div class="mt-4 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-sky-700">Data enrolmen APDM 2027 belum diterima</div>`}
       </div>
     `;
   }).join("");
@@ -906,13 +906,13 @@ function renderChartTypeTabs() {
   return `
     <div class="flex items-center justify-center gap-2 sm:gap-3 mb-6 flex-wrap no-print">
       <button onclick="setChartType('kurikulum')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${isKurikulum ? 'bg-royal-900 text-white shadow-md ring-2 ring-blue-500' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
-        <span>📚</span> Carta Kurikulum 2026
+        <span>📚</span> Carta Kurikulum 2027
       </button>
       <button onclick="setChartType('pentadbiran')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${isPentadbiran ? 'bg-royal-900 text-white shadow-md ring-2 ring-red-500' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
-        <span>🏛️</span> Carta Pentadbiran 2026
+        <span>🏛️</span> Carta Pentadbiran 2027
       </button>
       <button onclick="setChartType('direktori')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${isDirektori ? 'bg-royal-900 text-white shadow-md ring-2 ring-emerald-500' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
-        <span>👥</span> Direktori Warga Sekolah (60 Staf)
+        <span>👥</span> Direktori Warga Sekolah
       </button>
     </div>
   `;
@@ -944,7 +944,7 @@ function renderOrganizationChart(filterCategory = "Semua", searchQuery = "") {
     } else if (actualFilter === "Pengurusan Tertinggi") {
       filtered = filtered.filter(m => m.tier <= 2 || m.category === "Pengurusan Tertinggi");
     } else if (actualFilter === "Guru Kelas") {
-      filtered = filtered.filter(m => Boolean(m.classAssigned) || (m.role && m.role.toLowerCase().includes("guru kelas")));
+      filtered = filtered.filter(m => Boolean(m.classAssigned));
     } else if (actualFilter === "Ketua Panitia") {
       filtered = filtered.filter(m => (m.role && m.role.toLowerCase().includes("ketua panitia")) || m.category === "Ketua Panitia");
     } else if (actualFilter === "HEM") {
@@ -1002,7 +1002,7 @@ function renderOrganizationChart(filterCategory = "Semua", searchQuery = "") {
           <span>📊</span> Paparan Carta Digital
         </button>
         <button onclick="toggleChartMode('poster')" class="px-5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${window.activeChartMode === 'poster' ? 'bg-blue-900 text-white shadow-sm' : 'text-slate-600 bg-white border border-slate-300 hover:bg-slate-50'}">
-          <span>🖼️</span> Poster Asal Kurikulum 2026 (HD)
+          <span>🖼️</span> Poster Kurikulum (Arkib 2026)
         </button>
       </div>
 
@@ -1035,7 +1035,7 @@ function renderOrganizationChart(filterCategory = "Semua", searchQuery = "") {
           <span>🏛️</span> Paparan Carta Digital
         </button>
         <button onclick="toggleChartMode('poster')" class="px-5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${window.activeChartMode === 'poster' ? 'bg-rose-900 text-white shadow-sm' : 'text-slate-600 bg-white border border-slate-300 hover:bg-slate-50'}">
-          <span>🖼️</span> Poster Asal Pentadbiran 2026 (HD)
+          <span>🖼️</span> Poster Pentadbiran (Arkib 2026)
         </button>
       </div>
 
@@ -1499,7 +1499,7 @@ window.showMemberModal = function(id) {
       <div class="flex items-center justify-between border-b pb-4 mb-4">
         <div>
           <h3 class="font-bold text-lg text-slate-900">Maklumat Pegawai & Guru SK Ranggu</h3>
-          <p class="text-xs text-slate-500">Pangkalan Data Rasmi Berdasarkan Dokumen 2026 & Carta Pengurusan</p>
+          <p class="text-xs text-slate-500">Pangkalan Data Rasmi Berdasarkan Dokumen 2027 & Carta Pengurusan</p>
         </div>
         <button onclick="closeGenericModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
       </div>
@@ -1536,7 +1536,7 @@ window.showMemberModal = function(id) {
           ${member.classAssigned ? `
             <div class="flex justify-between py-2 border-b border-slate-100">
               <span class="text-slate-500 font-semibold">Tanggungjawab Guru Kelas:</span>
-              <span class="font-bold text-emerald-700">Kelas ${member.classAssigned} (APDM Rasmi)</span>
+              <span class="font-bold text-emerald-700">Kelas ${member.classAssigned} (Sesi 2027)</span>
             </div>
           ` : ''}
           <div class="flex justify-between py-2 border-b border-slate-100">
@@ -1648,7 +1648,7 @@ function renderTakwimEvents() {
 
   const events = window.SKR_DATA.takwimEvents || window.SKR_DATA.takwim || [];
   container.innerHTML = events.map(e => {
-    const rawDate = e.date || e.startDate || "2026-10-01";
+    const rawDate = e.date || e.startDate || "2027-01-01";
     const d = new Date(rawDate);
     const mStr = !isNaN(d.getTime()) ? d.toLocaleDateString("ms-MY", { month: "short" }) : "OKT";
     const dayStr = !isNaN(d.getTime()) ? d.getDate() : "—";
@@ -1692,7 +1692,18 @@ function renderDutyTeachers() {
   if (!container) return;
 
   const duties = window.SKR_DATA.dutyTeachers || window.SKR_DATA.weeklyDutyTeachers || [];
-  const activeDuty = duties[0] || {};
+  const activeDuty = duties[0];
+  if (!activeDuty) {
+    container.innerHTML = `
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <p class="text-sm font-medium text-slate-700">Jadual guru bertugas sesi 2027 belum tersedia.</p>
+        <button type="button" onclick="window.openHemSmartTrackModal()" class="mt-3 px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs">
+          Buka HEM SmartTrack (e-JKM)
+        </button>
+      </div>
+    `;
+    return;
+  }
   const teachers = activeDuty.teachers || [];
 
   container.innerHTML = `
@@ -1701,13 +1712,13 @@ function renderDutyTeachers() {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 gap-2">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-            Minggu Ke-${activeDuty.week || activeDuty.weekNumber || 28}
+            ${activeDuty.week || activeDuty.weekNumber ? `Minggu Ke-${activeDuty.week || activeDuty.weekNumber}` : "Guru Bertugas"}
           </span>
-          <h4 class="font-extrabold text-slate-900 text-base mt-2">${activeDuty.dateRange || '06 Okt 2026 - 10 Okt 2026'}</h4>
+          <h4 class="font-extrabold text-slate-900 text-base mt-2">${activeDuty.dateRange || 'Takwim 2027 belum diterbitkan'}</h4>
         </div>
         <div class="flex items-center gap-2.5 flex-wrap sm:justify-end">
           <div class="text-xs text-slate-500">
-            Tema: <strong class="text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 inline-block">${activeDuty.theme || 'Kebersihan Diri & Persekitaran Sekolah'}</strong>
+            ${activeDuty.theme ? `Tema: <strong class="text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 inline-block">${activeDuty.theme}</strong>` : ""}
           </div>
           <button type="button" onclick="window.openHemSmartTrackModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition" title="Buka e-JKM & Rekod Kehadiran Harian">
             <span>🛡️</span>
@@ -1872,7 +1883,7 @@ function renderHemHierarchy() {
               <img src="${headPhoto}" alt="${u.head}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/photos/default.jpg'">
             </div>
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Penyelaras / Ketua:</span>
+              <span class="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">${u.headLabel || "Penyelaras / Ketua"}</span>
               <strong class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate">${u.head}</strong>
             </div>
           </div>
@@ -2084,7 +2095,7 @@ async function syncWithKOT26(forceReload = false) {
   const syncBtn = document.getElementById("kotSyncRefreshBtn");
 
   if (syncBadge) {
-    syncBadge.innerHTML = `<span class="inline-block animate-spin mr-1">🔄</span> Menghubungkan ke portal KOT 26...`;
+    syncBadge.innerHTML = `<span class="inline-block animate-spin mr-1">🔄</span> Menghubungkan ke portal KOT 27...`;
     syncBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300";
   }
   if (syncBtn) {
@@ -2098,11 +2109,11 @@ async function syncWithKOT26(forceReload = false) {
     if (!response.ok) throw new Error(`HTTP status: ${response.status}`);
     const liveData = await response.json();
 
-    const year2026 = liveData?.years?.["2026"] || {};
-    const results = Array.isArray(year2026.results) ? year2026.results : [];
-    const housesData = year2026.houses || {};
+    const year2027 = liveData?.years?.["2027"] || {};
+    const results = Array.isArray(year2027.results) ? year2027.results : [];
+    const housesData = year2027.houses || {};
 
-    // Kira murid berdaftar & penyertaan dari portal KOT 26
+    // Kira murid berdaftar & penyertaan dari portal KOT 27
     let totalMembers = 0;
     let totalParticipants = 0;
     Object.values(housesData).forEach(h => {
@@ -2110,15 +2121,15 @@ async function syncWithKOT26(forceReload = false) {
       if (Array.isArray(h.participants)) totalParticipants += h.participants.length;
     });
 
-    // Susunan rasmi KOT 26: Biru, Kuning, Ungu, Merah
+    // Susunan rasmi KOT 27: Biru, Kuning, Indigo, Merah
     const houseStats = {
       Biru: { id: "Biru", name: "Rumah Biru", color: "#246bfd", gold: 0, silver: 0, bronze: 0, fourth: 0, points: 0 },
       Kuning: { id: "Kuning", name: "Rumah Kuning", color: "#e5ad00", gold: 0, silver: 0, bronze: 0, fourth: 0, points: 0 },
-      Ungu: { id: "Ungu", name: "Rumah Ungu", color: "#6d36d8", gold: 0, silver: 0, bronze: 0, fourth: 0, points: 0 },
+      Indigo: { id: "Indigo", name: "Rumah Indigo", color: "#4f46e5", gold: 0, silver: 0, bronze: 0, fourth: 0, points: 0 },
       Merah: { id: "Merah", name: "Rumah Merah", color: "#df3f47", gold: 0, silver: 0, bronze: 0, fourth: 0, points: 0 }
     };
 
-    // Kira pungutan pingat jika acara telah direkodkan dalam portal rasmi KOT 26
+    // Kira pungutan pingat jika acara telah direkodkan dalam portal rasmi KOT 27
     results.forEach(res => {
       const hId = (res.house || res.houseName || "").toString().trim().toLowerCase();
       const matchedKey = Object.keys(houseStats).find(k => hId.includes(k.toLowerCase()));
@@ -2198,17 +2209,17 @@ async function syncWithKOT26(forceReload = false) {
     if (syncBadge) {
       const timeStr = new Date().toLocaleTimeString("ms-MY");
       if (hasAnyPoints) {
-        syncBadge.innerHTML = `🟢 KOT 26 Terselaras: ${results.length} Acara Dikemas Kini (${timeStr})`;
+        syncBadge.innerHTML = `🟢 KOT 27 Terselaras: ${results.length} Acara Dikemas Kini (${timeStr})`;
         syncBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
       } else {
-        syncBadge.innerHTML = `🟢 Terselaras dengan KOT 26: 0 Keputusan • 0 Mata (${timeStr})`;
+        syncBadge.innerHTML = `🟢 Terselaras dengan KOT 27: 0 Keputusan • 0 Mata (${timeStr})`;
         syncBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-300";
       }
     }
   } catch (err) {
     console.warn("Penyelarasan KOT 26 mod luar talian:", err);
     if (syncBadge) {
-      syncBadge.innerHTML = `🟢 KOT 26: Data Rasmi 0 Mata (Menanti Temasya 2026)`;
+      syncBadge.innerHTML = `🟢 KOT 27: Data Rasmi 0 Mata (Persediaan Sesi 2027)`;
       syncBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200";
     }
   } finally {
@@ -2242,19 +2253,19 @@ function renderSportsyncSection() {
   if (medalsGrid && kot.houses) {
     const borderStyles = {
       Merah: "border-rose-300 bg-gradient-to-br from-white via-white to-rose-50/70 text-slate-800",
-      Ungu: "border-purple-300 bg-gradient-to-br from-white via-white to-purple-50/70 text-slate-800",
+      Indigo: "border-indigo-300 bg-gradient-to-br from-white via-white to-indigo-50/70 text-slate-800",
       Biru: "border-blue-300 bg-gradient-to-br from-white via-white to-blue-50/70 text-slate-800",
       Kuning: "border-amber-300 bg-gradient-to-br from-white via-white to-amber-50/70 text-slate-800"
     };
     const badgeColors = {
       Merah: "bg-rose-100 text-rose-800 border-rose-300",
-      Ungu: "bg-purple-100 text-purple-800 border-purple-300",
+      Indigo: "bg-indigo-100 text-indigo-800 border-indigo-300",
       Biru: "bg-blue-100 text-blue-800 border-blue-300",
       Kuning: "bg-amber-100 text-amber-800 border-amber-300"
     };
     const pillGradients = {
       Merah: "from-rose-600 to-red-700",
-      Ungu: "from-purple-600 to-indigo-700",
+      Indigo: "from-indigo-600 to-indigo-700",
       Biru: "from-blue-600 to-cyan-700",
       Kuning: "from-amber-500 to-yellow-600"
     };
@@ -2311,6 +2322,10 @@ function renderSportsyncSection() {
               <span class="text-[10px] text-slate-500 mt-0.5 block">${h.teachers ? h.teachers.length : 10} Guru Pembimbing</span>
             </div>
           </div>
+          ${h.teachers?.length ? `<details class="mt-3 text-sm text-slate-700">
+            <summary class="cursor-pointer font-semibold text-indigo-800">Senarai guru rumah sukan</summary>
+            <ul class="mt-2 ml-5 list-disc space-y-1">${h.teachers.map((name) => `<li>${name}</li>`).join("")}</ul>
+          </details>` : ""}
         </div>
       `;
     }).join("");
@@ -2521,19 +2536,19 @@ function switchKotModalTab(view = 'dashboard') {
     if (b) b.className = normalClass;
   });
 
-  let targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2026";
+  let targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027";
 
   if (view === "pingat" || view === "medals") {
-    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/pingat.html?tahun=2026";
+    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/pingat.html?tahun=2027";
     if (btnPingat) btnPingat.className = activeClass;
   } else if (view === "saringan" || view === "carta") {
-    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/saringan.html?tahun=2026";
+    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/saringan.html?tahun=2027";
     if (btnSaringan) btnSaringan.className = activeClass;
   } else if (view === "rumah" || view === "houses") {
-    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/rumah-sukan.html?tahun=2026";
+    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/rumah-sukan.html?tahun=2027";
     if (btnRumah) btnRumah.className = activeClass;
   } else {
-    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2026";
+    targetUrl = "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027";
     if (btnDash) btnDash.className = activeClass;
   }
 
@@ -2545,11 +2560,11 @@ function switchKotModalTab(view = 'dashboard') {
 function reloadKotIframe() {
   const iframe = document.getElementById("kotPreviewIframe");
   if (iframe) {
-    const cur = iframe.src || "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2026";
+    const cur = iframe.src || "https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027";
     iframe.src = "about:blank";
     setTimeout(() => { iframe.src = cur; }, 120);
     if (window.showToastNotification) {
-      window.showToastNotification("Memuat semula portal KOT 26...", "info");
+      window.showToastNotification("Memuat semula portal KOT 27...", "info");
     }
   }
 }
@@ -4349,7 +4364,7 @@ function initPwaServiceWorker() {
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker
-        .register("./sw.js?v=20261006_v25")
+        .register("./sw.js?v=20271203_v1")
         .then((reg) => {
           console.log("PWA Service Worker SK Ranggu V25 didaftarkan:", reg.scope);
           // Paksa semak versi terkini serta-merta

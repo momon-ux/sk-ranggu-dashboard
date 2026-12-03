@@ -16,8 +16,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/pwa/apple-touch-icon.png?v=20261008_v30">
   <meta name="apple-mobile-web-app-title" content="SK Ranggu">
   <meta name="application-name" content="Papan Induk SK Ranggu">
-  <meta name="theme-color" content="#020617">
-  <link rel="manifest" href="manifest.json?v=20261008_v30">
+  <meta name="theme-color" content="#dff4ff">
+  <link rel="manifest" href="manifest.json?v=20271203_v1">
 
   <script>
     // Pastikan Service Worker sentiasa dikemas kini dan cache lama dihapuskan segera
@@ -65,11 +65,11 @@
 
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="css/style.css?v=20261006_v14">
+  <link rel="stylesheet" href="css/style.css?v=20271203_v1">
   <script>
     // Pastikan Safari & pelayar memuatkan favicon SK Ranggu terkini tanpa terkesan cache lama
     (function() {
-      const v = '20261006_v14';
+      const v = '20271203_v1';
       try {
         const link = document.createElement('link');
         link.rel = 'icon';
@@ -81,7 +81,7 @@
     })();
   </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+<body class="theme-2027-light bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
   <!-- =========================================================================
        BAR MAKLUMAT ATAS RASMI & JAM MASA NYATA
@@ -113,9 +113,9 @@
           <span class="sm:hidden">HEM</span>
         </button>
         <span class="text-slate-600">|</span>
-        <button id="btnOpenKotPreview" onclick="window.openKotPreviewModal('dashboard')" class="text-amber-300 hover:text-white font-bold flex items-center gap-1 bg-amber-500/10 hover:bg-amber-500/20 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-amber-400/30 transition text-[10px] sm:text-xs" title="Buka Portal Sportsync KOT 26">
+        <button id="btnOpenKotPreview" onclick="window.openKotPreviewModal('dashboard')" class="text-amber-300 hover:text-white font-bold flex items-center gap-1 bg-amber-500/10 hover:bg-amber-500/20 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-amber-400/30 transition text-[10px] sm:text-xs" title="Buka Portal Sportsync KOT 27">
           <span>🏆</span>
-          <span class="hidden sm:inline">KOT 26</span>
+          <span class="hidden sm:inline">KOT 27</span>
           <span class="sm:hidden">KOT</span>
         </button>
         <span class="text-slate-600">|</span>
@@ -181,7 +181,7 @@
               "BERUSAHA • BERILMU • BERBAKTI"
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 school-session-text">
-              Sesi Persekolahan 2026
+              Sesi Persekolahan 2027
             </span>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">
               4 Bahagian Pengurusan Induk
@@ -253,7 +253,7 @@
               "BERUSAHA • BERILMU • BERBAKTI"
             </span>
             <span class="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 school-session-text">
-              Sesi 2026
+              Sesi 2027
             </span>
           </div>
         </div>
@@ -289,7 +289,7 @@
           <span>🌇</span> Pengurusan Sidang Petang
         </button>
         <button data-tab-target="tab-murid" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 shrink-0">
-          <span>🎒</span> Enrolmen (890 Murid)
+          <span>🎒</span> Guru Kelas 2027
         </button>
         <button data-tab-target="tab-bahan" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5 shrink-0">
           <span>📂</span> Dokumen Rasmi
@@ -348,7 +348,7 @@
         <span>🌇</span> Bahagian Pengurusan Sidang Petang
       </button>
       <button data-tab-target="tab-murid" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2">
-        <span>🎒</span> Enrolmen & 27 Kelas (890 Murid)
+        <span>🎒</span> Guru Kelas 2027
       </button>
       <button data-tab-target="tab-bahan" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center gap-2">
         <span>📂</span> Dokumen & Pekeliling Rasmi
@@ -377,7 +377,7 @@
         </button>
         <button type="button" onclick="window.openKotPreviewModal('dashboard')" class="w-full text-center px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-royal-850 to-indigo-800 hover:from-royal-700 hover:to-indigo-700 text-white flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
           <span>🏆</span>
-          <span>Sportsync KOT 26</span>
+          <span>Sportsync KOT 27</span>
         </button>
       </div>
     </div>
@@ -455,29 +455,29 @@
         
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 executive-card">
           <div class="flex items-center justify-between text-slate-400 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Warga Sekolah</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Rumah Sukan Guru</span>
             <span class="text-base">👨‍🏫</span>
           </div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-royal-900" id="statTotalTeachers">60</div>
-          <div class="text-[11px] text-emerald-600 font-semibold mt-1">54 Guru + 6 AKP</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-royal-900" id="statAssignedSportsTeachers">44</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-1">Guru dengan pembahagian rumah</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 executive-card">
           <div class="flex items-center justify-between text-slate-400 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Enrolmen Murid</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Enrolmen 2027</span>
             <span class="text-base">🎒</span>
           </div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-blue-700" id="statTotalStudents">890</div>
-          <div class="text-[11px] text-slate-500 font-medium mt-1">L: 466 • P: 424 (APDM)</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-blue-700" id="statTotalStudents">Menunggu APDM</div>
+          <div class="text-[11px] text-slate-500 font-medium mt-1">Belum disahkan untuk sesi 2027</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 executive-card">
           <div class="flex items-center justify-between text-slate-400 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Bil. Kelas</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Guru Kelas 2027</span>
             <span class="text-base">🏫</span>
           </div>
-          <div class="text-lg sm:text-xl font-extrabold text-indigo-900" id="statTotalClasses">27 Kelas</div>
-          <div class="text-[11px] text-slate-500 font-medium mt-1">24 Perdana + 3 Pra</div>
+          <div class="text-lg sm:text-xl font-extrabold text-indigo-900" id="statTotalClasses">26 Guru Kelas</div>
+          <div class="text-[11px] text-slate-500 font-medium mt-1">Tahun 1 hingga Tahun 6</div>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 executive-card">
@@ -491,7 +491,7 @@
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 executive-card">
           <div class="flex items-center justify-between text-slate-400 mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Penguasaan PBD</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">PBD (Arkib 2026)</span>
             <span class="text-base">🎯</span>
           </div>
           <div class="text-2xl sm:text-3xl font-extrabold text-amber-600" id="statPbdPercent">96.6%</div>
@@ -503,8 +503,8 @@
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kalendar Sesi</span>
             <span class="text-base">🗓️</span>
           </div>
-          <div class="text-xl sm:text-2xl font-extrabold text-purple-700" id="statActiveWeek">Minggu 28</div>
-          <div class="text-[11px] text-purple-600 font-semibold mt-1">Penggal 2</div>
+          <div class="text-xl sm:text-2xl font-extrabold text-purple-700" id="statActiveWeek">Takwim 2027</div>
+          <div class="text-[11px] text-purple-600 font-semibold mt-1">Persediaan sesi baharu</div>
         </div>
 
       </div>
@@ -564,7 +564,7 @@
               </div>
               <div>
                 <strong class="text-sky-950 font-bold block">Saluran Rasmi: Telerasmi SKRG</strong>
-                <span class="text-slate-600 text-[11px]">Memaparkan makluman rasmi pentadbiran, e-RPH, e-JKM, taklimat PBPPP & persediaan KOT 26 secara berterusan.</span>
+                <span class="text-slate-600 text-[11px]">Memaparkan makluman rasmi pentadbiran, e-RPH, e-JKM dan persediaan sesi 2027 secara berterusan.</span>
               </div>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] border border-emerald-300 self-start sm:self-auto shrink-0 flex items-center gap-1">
@@ -634,7 +634,7 @@
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
           <h2 class="text-lg font-extrabold text-royal-900">Carta Organisasi Pengurusan Pentadbiran & Kurikulum</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Struktur kepimpinan instruksional SK Ranggu Sesi 2026</p>
+          <p class="text-xs text-slate-500 mt-0.5">Struktur kepimpinan instruksional SK Ranggu Sesi 2027</p>
         </div>
 
         <div class="flex items-center gap-3 w-full md:w-auto">
@@ -644,9 +644,9 @@
           </div>
 
           <select id="orgFilterSelect" class="text-xs py-2 px-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white text-slate-700 font-medium">
-            <option value="Semua">Semua Warga Staf (58 Berkhidmat)</option>
+            <option value="Semua">Semua Warga Staf</option>
             <option value="Pengurusan Tertinggi">Pengurusan Tertinggi (GB & PK)</option>
-            <option value="Guru Kelas">Guru-Guru Kelas (27 Kelas)</option>
+            <option value="Guru Kelas">Guru-Guru Kelas (26 Kelas)</option>
             <option value="Ketua Panitia">Ketua-Ketua Panitia (12 Panitia)</option>
             <option value="Pagi">Sesi Pagi (34 Staf)</option>
             <option value="Petang">Sesi Petang (24 Guru)</option>
@@ -661,7 +661,7 @@
 
     </section>
 
-    <!-- TAB 3: ENROLMEN & 27 KELAS (DATA APDM / MOEIS 2026) -->
+    <!-- TAB 3: GURU KELAS 2027; DATA ENROLMEN MENUNGGU PENGESAHAN APDM -->
     <section id="tab-murid" class="tab-content-section hidden space-y-6">
       
       <!-- HEADER TAB ENROLMEN -->
@@ -670,60 +670,40 @@
           <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
             Pangkalan Data Murid & APDM / MOEIS
           </span>
-          <h2 class="text-xl font-extrabold text-royal-900 mt-2">Enrolmen & Profil Demografi Murid SK Ranggu</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Statistik rasmi 890 orang murid merangkumi 27 buah kelas (Prasekolah, Tahap 1 & Tahap 2).</p>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <a href="assets/senarai-murid-2026.xlsx" download class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-            <span>📗</span> Muat Turun Data (.xlsx)
-          </a>
-          <a href="assets/senarai-murid-2026.csv" download class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-            <span>📄</span> CSV
-          </a>
+          <h2 class="text-xl font-extrabold text-royal-900 mt-2">Direktori Guru Kelas Sesi Akademik 2027</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Senarai rasmi 26 guru kelas Tahun 1 hingga Tahun 6. Data enrolmen APDM 2027 belum diterima.</p>
         </div>
       </div>
 
       <!-- KAD RINGKASAN METRIK ENROLMEN -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white p-5 rounded-2xl shadow-sm border border-blue-800">
-          <span class="text-xs text-blue-200 font-semibold block">Jumlah Enrolmen</span>
-          <div class="text-3xl font-extrabold mt-1">890 <span class="text-xs font-normal text-blue-300">Murid</span></div>
-          <div class="text-[11px] text-blue-200 mt-2 flex items-center justify-between border-t border-white/10 pt-1.5">
-            <span>👦 L: <strong>466 (52.4%)</strong></span>
-            <span>👧 P: <strong>424 (47.6%)</strong></span>
+          <span class="text-xs text-blue-200 font-semibold block">Status Enrolmen 2027</span>
+          <div class="text-2xl font-extrabold mt-1">Menunggu <span class="text-xs font-normal text-blue-300">APDM</span></div>
+          <div class="text-[11px] text-blue-200 mt-2 border-t border-white/10 pt-1.5">
+            Angka murid tidak dipaparkan sehingga disahkan.
           </div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm executive-card">
-          <span class="text-xs text-slate-500 font-semibold block">Jumlah Kelas Beroperasi</span>
-          <div class="text-3xl font-extrabold text-royal-900 mt-1">27 <span class="text-xs font-normal text-slate-500">Kelas</span></div>
-          <div class="text-[11px] text-slate-500 mt-2 flex items-center justify-between border-t border-slate-100 pt-1.5">
-            <span>🏫 24 Perdana</span>
-            <span>🧸 3 Prasekolah</span>
+          <span class="text-xs text-slate-500 font-semibold block">Senarai Guru Kelas</span>
+          <div class="text-3xl font-extrabold text-royal-900 mt-1">26 <span class="text-xs font-normal text-slate-500">Kelas</span></div>
+          <div class="text-[11px] text-slate-500 mt-2 border-t border-slate-100 pt-1.5">
+            🏫 Tahun 1 hingga Tahun 6
           </div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm executive-card">
-          <span class="text-xs text-slate-500 font-semibold block">Warganegara / Status</span>
-          <div class="text-2xl font-extrabold text-emerald-700 mt-1">873 <span class="text-xs font-normal text-slate-500">Warganegara</span></div>
-          <div class="text-[11px] text-slate-500 mt-2 flex items-center justify-between border-t border-slate-100 pt-1.5">
-            <span>🇲🇾 Warga: 873</span>
-            <span>🌐 Bukan: 17</span>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm executive-card">
-          <span class="text-xs text-slate-500 font-semibold block">Kebajikan & Khas</span>
-          <div class="text-2xl font-extrabold text-amber-600 mt-1">18 <span class="text-xs font-normal text-slate-500">Murid</span></div>
-          <div class="text-[11px] text-slate-500 mt-2 flex items-center justify-between border-t border-slate-100 pt-1.5">
-            <span>🤍 Yatim: <strong>15</strong></span>
-            <span>♿ OKU (MBPK): <strong>3</strong></span>
+          <span class="text-xs text-slate-500 font-semibold block">Sumber Rasmi</span>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">2027</div>
+          <div class="text-[11px] text-slate-500 mt-2 border-t border-slate-100 pt-1.5">
+            📋 Senarai Guru Kelas & Jawatankuasa HEM
           </div>
         </div>
       </div>
 
       <!-- KAD INFOGRAFIK RASMI TELEGRAM & KEMASKINI 5 OKTOBER 2026 -->
-      <div class="bg-gradient-to-r from-royal-950 via-slate-900 to-blue-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-white/10 relative overflow-hidden">
+      <div class="hidden bg-gradient-to-r from-royal-950 via-slate-900 to-blue-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-white/10 relative overflow-hidden">
         <div class="absolute -right-16 -top-16 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8">
@@ -837,7 +817,7 @@
       </div>
 
       <!-- TABURAN ENROLMEN MENGIKUT ALIRAN / TAHUN -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <div class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex items-center justify-between border-b pb-3">
           <h4 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
             <span>📊</span> Taburan Murid Mengikut Tahun & Nisbah Jantina
@@ -853,16 +833,15 @@
           <div>
             <h3 class="text-base sm:text-lg font-bold text-royal-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-blue-700"></span>
-              Direktori 27 Buah Kelas & Guru Kelas 2026
+              Direktori 26 Guru Kelas Sesi 2027
             </h3>
-            <p class="text-xs text-slate-500">Pecahan bilangan murid lelaki dan perempuan bagi setiap bilik darjah.</p>
+            <p class="text-xs text-slate-500">Disusun mengikut tahun dan kelas berdasarkan dokumen rasmi terkini.</p>
           </div>
           
           <div class="flex items-center gap-2">
             <select id="filterClassCohort" onchange="filterClassCards()" class="text-xs py-2 px-3 border border-slate-300 rounded-xl bg-white font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none">
-              <option value="Semua">Semua Aliran (27 Kelas)</option>
-              <option value="PRASEKOLAH">Prasekolah (3 Kelas)</option>
-              <option value="TAHUN SATU">Tahun 1 (4 Kelas)</option>
+              <option value="Semua">Semua Aliran (26 Kelas)</option>
+              <option value="TAHUN SATU">Tahun 1 (6 Kelas)</option>
               <option value="TAHUN DUA">Tahun 2 (4 Kelas)</option>
               <option value="TAHUN TIGA">Tahun 3 (4 Kelas)</option>
               <option value="TAHUN EMPAT">Tahun 4 (4 Kelas)</option>
@@ -872,6 +851,7 @@
           </div>
         </div>
 
+        <p id="classCoordinator" class="hidden text-sm font-semibold text-blue-800"></p>
         <div id="classListGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       </div>
 
@@ -886,11 +866,11 @@
             Unit Kurikulum SK Ranggu
           </span>
           <h2 class="text-xl font-extrabold text-royal-900 mt-2">Senarai Jawatankuasa & Panitia Mata Pelajaran</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Pemantauan KPI, pelaksanaan DSKP, dan pengurusan panitia Sesi 2026.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Pemantauan KPI, pelaksanaan DSKP, dan pengurusan panitia Sesi 2027.</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="document.querySelector('[data-tab-target=\'tab-carta\']').click(); setChartType('kurikulum');" class="px-4 py-2 bg-royal-900 hover:bg-royal-800 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 shrink-0">
-            <span>📊</span> Lihat Carta Kurikulum 2026 (Penuh)
+            <span>📊</span> Lihat Carta Kurikulum 2027 (Penuh)
           </button>
         </div>
       </div>
@@ -898,7 +878,7 @@
       <!-- KEPIMPINAN KURIKULUM 2026 RINGKAS -->
       <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-sky-900 text-white p-5 rounded-2xl shadow-sm border border-blue-800/60">
         <div class="flex items-center justify-between mb-3 border-b border-white/20 pb-2">
-          <span class="text-xs font-bold tracking-wider uppercase text-amber-300">Kepimpinan Utama Kurikulum 2026</span>
+          <span class="text-xs font-bold tracking-wider uppercase text-amber-300">Kepimpinan Utama Kurikulum 2027</span>
           <span class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-medium">SK Ranggu Tawau</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -960,16 +940,16 @@
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-xs font-bold text-emerald-300 mb-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              PENGURUSAN HAL EHWAL MURID (HEM) 2026
+              PENGURUSAN HAL EHWAL MURID (HEM) 2027
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
               Unit Hal Ehwal Murid SK Ranggu
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl font-medium">
-              “Sahsiah Terpuji, Murid Berkualiti, Sekolah Harmoni” — Memastikan kebajikan, disiplin, kesihatan dan keselamatan 890 murid terpelihara sepanjang masa.
+              “Sahsiah Terpuji, Murid Berkualiti, Sekolah Harmoni” — Memastikan kebajikan, disiplin, kesihatan dan keselamatan murid terpelihara.
             </p>
           </div>
-          <div id="hemHeaderLeadersContainer" class="flex items-center gap-2.5">
+          <div id="hemHeaderLeadersContainer" class="flex flex-wrap items-center gap-2.5">
             <!-- Dimuatkan secara dinamik melalui app.js -->
           </div>
         </div>
@@ -989,12 +969,12 @@
           <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
             <span class="text-xs text-slate-300 block font-medium">Penerima SPBT</span>
             <div class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">100%</div>
-            <span class="text-[10px] text-slate-300">890 Murid Layak</span>
+            <span class="text-[10px] text-slate-300">Sasaran agihan</span>
           </div>
           <div class="p-3.5 rounded-2xl bg-white/10 border border-white/10">
             <span class="text-xs text-slate-300 block font-medium">Murid Layak RMT & Susu</span>
-            <div class="text-xl sm:text-2xl font-extrabold text-purple-300 mt-0.5">184 Murid</div>
-            <span class="text-[10px] text-slate-300">Bantuan Pemakanan KPM</span>
+            <div class="text-sm font-extrabold text-purple-800 mt-0.5">Menunggu pengesahan</div>
+            <span class="text-[10px] text-slate-300">Bantuan Pemakanan KPM 2027</span>
           </div>
         </div>
       </div>
@@ -1015,7 +995,7 @@
                 SISTEM KEHADIRAN BERSEPADU
               </span>
               <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-xs font-bold text-amber-300">
-                SESI 2026
+                SESI 2027
               </span>
             </div>
 
@@ -1062,12 +1042,12 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <h3 class="text-lg font-extrabold text-royal-900 flex items-center gap-2">
-              <span>🛡️</span> 15 Portfolio Jawatankuasa Pengurusan HEM 2026
+              <span>🛡️</span> 18 Portfolio Jawatankuasa Pengurusan HEM 2027
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">Struktur jawatankuasa kerja bagi memastikan keharmonian dan pembangunan modal insan murid SK Ranggu.</p>
           </div>
           <span class="text-xs font-bold px-3 py-1 bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200 self-start sm:self-auto">
-            15 Unit Beroperasi
+            18 Unit Beroperasi
           </span>
         </div>
 
@@ -1089,7 +1069,7 @@
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-xs font-bold text-amber-300 mb-2">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              PENGURUSAN UNIT KOKURIKULUM & SUKAN 2026
+              PENGURUSAN UNIT KOKURIKULUM & SUKAN 2027
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
               Unit Kokurikulum SK Ranggu
@@ -1198,7 +1178,7 @@
                   SK RANGGU SPORTSYNC
                 </span>
                 <span class="px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-xs font-bold text-sky-200">
-                  EDISI 2026 (KOT 26)
+              EDISI 2027 (KOT 27)
                 </span>
                 <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-xs font-bold text-emerald-300">
                   DATA INTEGRASI PENUH
@@ -1206,7 +1186,7 @@
               </div>
 
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
-                Kejohanan Olahraga Tahunan SK Ranggu 2026
+                Kejohanan Olahraga Tahunan SK Ranggu 2027
               </h2>
               <p class="text-sm text-slate-300 mt-1 max-w-2xl font-medium">
                 “Sukan Wadah Perpaduan & Kecemerlangan” — Pusat sehenti pengurusan rumah sukan, pendaftaran atlet, jadual acara balapan & padang, keputusan rasmi dan kedudukan pingat.
@@ -1225,7 +1205,7 @@
               <!-- Butang Utama: Buka KOT 26 Dalam Papan Induk -->
               <button type="button" onclick="window.openKotPreviewModal('dashboard')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-yellow-200 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-amber-950/40 transform hover:-translate-y-0.5 active:translate-y-0 transition cursor-pointer">
                 <span>🏆</span>
-                <span>Buka Portal Sportsync KOT 26</span>
+                <span>Buka Portal Sportsync KOT 27</span>
               </button>
 
               <!-- Butang Terus Ke Papan Markah KOT 26 -->
@@ -1235,7 +1215,7 @@
               </button>
 
               <!-- Pilihan Tab Baharu Luaran -->
-              <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2026" target="_blank" rel="noopener noreferrer" onclick="window.notifyExternalTabOpen('Sportsync KOT 26')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white font-bold text-xs border border-white/20 flex items-center gap-1.5 transition cursor-pointer" title="Buka dalam tab penyemak imbas baharu">
+              <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" target="_blank" rel="noopener noreferrer" onclick="window.notifyExternalTabOpen('Sportsync KOT 27')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white font-bold text-xs border border-white/20 flex items-center gap-1.5 transition cursor-pointer" title="Buka dalam tab penyemak imbas baharu">
                 <span>🌐</span>
                 <span>Tab Baharu ↗</span>
               </a>
@@ -1251,16 +1231,16 @@
                 PAPAN MARKAH & PINGAT SEMASA
               </span>
               <h3 class="text-lg font-extrabold text-royal-900 mt-1 flex items-center gap-2">
-                <span>🏆</span> Kedudukan Keseluruhan 4 Rumah Sukan (KOT 26)
+                <span>🏆</span> Kedudukan Keseluruhan 4 Rumah Sukan (KOT 27)
               </h3>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="kotSyncStatusText" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-300">
-                🟢 Terselaras dengan KOT 26: Temasya Belum Bermula • 0 Mata
+                🟢 Terselaras dengan KOT 27: Persediaan Sesi 2027 • 0 Mata
               </span>
               <button id="kotSyncRefreshBtn" onclick="syncWithKOT26(true)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 flex items-center gap-1.5 transition shadow-2xs">
                 <span>🔄</span>
-                <span>Segarkan Data KOT 26</span>
+                <span>Segarkan Data KOT 27</span>
               </button>
             </div>
           </div>
@@ -1270,7 +1250,7 @@
               Sistem Mata Rasmi: <span class="text-slate-900 font-bold">Emas (7) • Perak (5) • Gangsa (3) • Ke-4 (1)</span>
             </div>
             <div class="text-[11px] text-slate-500">
-              *Data terselaras secara langsung dari sistem rasmi KOT 26. Sebarang mata yang dimasukkan ke portal KOT 26 akan tertera di sini secara automatik.
+              *Data terselaras secara langsung dari sistem rasmi KOT 27. Sebarang mata yang dimasukkan ke portal KOT 27 akan tertera di sini secara automatik.
             </div>
           </div>
 
@@ -1342,13 +1322,13 @@
               <span class="text-2xl">🌟</span>
               <div>
                 <h3 class="text-base sm:text-lg font-extrabold text-white">
-                  Anugerah Khas Atlet Terbaik Kejohanan 2026
+                  Anugerah Khas Atlet Terbaik Kejohanan 2027
                 </h3>
                 <p class="text-xs text-slate-300">Pengiktirafan rasmi kepada olahragawan dan olahragawati berprestasi cemerlang.</p>
               </div>
             </div>
             <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 font-bold">
-              KOT 26 AWARDS
+              KOT 27 AWARDS
             </span>
           </div>
 
@@ -1391,7 +1371,7 @@
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-xs font-bold text-amber-300 mb-2">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              PENGURUSAN SESI PERSEKOLAHAN PETANG 2026
+              PENGURUSAN SESI PERSEKOLAHAN PETANG 2027
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
               Unit Sidang Petang SK Ranggu
@@ -1419,22 +1399,22 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 pt-6 border-t border-white/15">
           <div class="p-4 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
             <div>
-              <span class="text-xs text-slate-300">Tahun 1 (4 Kelas)</span>
-              <div class="text-2xl font-extrabold text-amber-300">148 Murid</div>
+              <span class="text-xs text-slate-300">Tahun 1</span>
+              <div class="text-xl font-extrabold text-amber-300">6 Kelas</div>
             </div>
             <span class="text-3xl">🌱</span>
           </div>
           <div class="p-4 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
             <div>
-              <span class="text-xs text-slate-300">Tahun 2 (4 Kelas)</span>
-              <div class="text-2xl font-extrabold text-emerald-300">132 Murid</div>
+              <span class="text-xs text-slate-300">Tahun 2</span>
+              <div class="text-xl font-extrabold text-emerald-300">4 Kelas</div>
             </div>
             <span class="text-3xl">🌿</span>
           </div>
           <div class="p-4 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-between">
             <div>
-              <span class="text-xs text-slate-300">Tahun 3 (4 Kelas)</span>
-              <div class="text-2xl font-extrabold text-sky-300">132 Murid</div>
+              <span class="text-xs text-slate-300">Tahun 3</span>
+              <div class="text-xl font-extrabold text-sky-300">4 Kelas</div>
             </div>
             <span class="text-3xl">🌳</span>
           </div>
@@ -1450,7 +1430,7 @@
             <h3 class="text-base font-extrabold text-royal-900 flex items-center gap-2">
               <span>⏰</span> Jadual Waktu Operasi Persekolahan Petang
             </h3>
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Isnin – Jumaat</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Rujukan 2026</span>
           </div>
 
           <div id="petangHoursGrid" class="space-y-3">
@@ -1571,7 +1551,7 @@
             Pentaksiran Bilik Darjah (PBD)
           </span>
           <h2 class="text-xl font-extrabold text-royal-900 mt-2">Analisis Tahap Penguasaan Murid (TP1 - TP6)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Penilaian berterusan berlandaskan DSKP Sesi 2026.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Paparan arkib PBD 2026 sementara menunggu data rasmi sesi 2027.</p>
         </div>
         <div class="text-right">
           <span class="text-2xl font-extrabold text-emerald-600">96.6%</span>
@@ -1672,14 +1652,14 @@
         </div>
 
         <div class="text-center md:text-right">
-          <p class="text-xs text-slate-300 font-medium">Dibangunkan oleh: <strong class="text-white developer-name-text">MOHAMMAD FIKREY BIN ABDUL GAPAR</strong> (Pentadbir Sistem & Guru Kelas 6 Jayyid)</p>
+          <p class="text-xs text-slate-300 font-medium">Dibangunkan oleh: <strong class="text-white developer-name-text">MOHAMMAD FIKREY BIN ABDUL GAPAR</strong> (Pentadbir Sistem & Guru Kelas 6 Iltizam)</p>
           <p class="text-[11px] text-slate-400 mt-0.5">Papan Induk Utama Pentadbiran, Kurikulum, HEM, Kokurikulum & Sidang Petang</p>
         </div>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
         <div>
-          © 2026 Papan Induk Utama Sekolah Kebangsaan Ranggu, Tawau. Hak Cipta Terpelihara.
+          © 2027 Papan Induk Utama Sekolah Kebangsaan Ranggu, Tawau. Hak Cipta Terpelihara.
         </div>
         <div>
           <button onclick="document.getElementById('btnOpenAdminModal').click()" class="text-amber-400 hover:underline">
@@ -1754,7 +1734,7 @@
         <!-- TAB NAVIGASI PANEL ADMIN -->
         <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl overflow-x-auto text-xs font-semibold no-scrollbar">
           <button type="button" onclick="switchAdminTab('staff')" id="admTabBtn-staff" class="adm-subtab-btn px-3.5 py-2 rounded-xl transition whitespace-nowrap bg-white text-royal-900 shadow-sm font-bold">
-            👥 Warga Staf (60)
+            👥 Warga Staf
           </button>
           <button type="button" onclick="switchAdminTab('school')" id="admTabBtn-school" class="adm-subtab-btn px-3.5 py-2 rounded-xl transition whitespace-nowrap text-slate-600 hover:text-royal-900">
             🏫 Profil & Logo
@@ -2078,7 +2058,7 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="block font-semibold text-slate-700 mb-0.5">Julat Tarikh:</label>
-                <input type="text" id="admDutyDateRange" placeholder="Contoh: 06 Okt 2026 - 10 Okt 2026" class="w-full p-2 border rounded-lg bg-white">
+                <input type="text" id="admDutyDateRange" placeholder="Contoh: 11 Jan 2027 - 15 Jan 2027" class="w-full p-2 border rounded-lg bg-white">
               </div>
               <div class="sm:col-span-2">
                 <label class="block font-semibold text-slate-700 mb-0.5">Ketua Guru Bertugas:</label>
@@ -2424,7 +2404,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL SUPER-VIEWER SK RANGGU SPORTSYNC (KOT 26)
+       MODAL SUPER-VIEWER SK RANGGU SPORTSYNC (KOT 27)
        Rujukan Rasmi: fikreyxcode.github.io/kejohanan-olahraga-skrg
        Dilengkapi Butang Navigasi Utama "Kembali ke Papan Induk SK Ranggu"
        ========================================================================= -->
@@ -2439,7 +2419,7 @@
             <span>KEMBALI KE PAPAN INDUK UTAMA</span>
           </button>
           <div class="hidden lg:flex flex-col text-[11px] text-slate-300 border-l border-white/20 pl-3">
-            <span class="font-bold text-amber-300">SPORTSYNC KOT 26</span>
+            <span class="font-bold text-amber-300">SPORTSYNC KOT 27</span>
             <span class="font-mono text-[10px] text-slate-400">momon-ux.github.io/sk-ranggu-dashboard</span>
           </div>
         </div>
@@ -2466,11 +2446,11 @@
 
         <!-- Aksi Kanan: Muat Semula, Tab Baharu, Butang Pangkah -->
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <button type="button" onclick="window.reloadKotIframe()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1 transition cursor-pointer" title="Muat Semula Portal KOT 26">
+          <button type="button" onclick="window.reloadKotIframe()" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1 transition cursor-pointer" title="Muat Semula Portal KOT 27">
             <span>🔄</span>
             <span class="hidden sm:inline text-[11px]">Segarkan</span>
           </button>
-          <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2026" target="_blank" rel="noopener noreferrer" onclick="window.notifyExternalTabOpen('Sportsync KOT 26')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-[11px] sm:text-xs font-bold border border-white/20 flex items-center gap-1 transition cursor-pointer" title="Buka dalam Tab Baharu">
+          <a href="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" target="_blank" rel="noopener noreferrer" onclick="window.notifyExternalTabOpen('Sportsync KOT 27')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white text-[11px] sm:text-xs font-bold border border-white/20 flex items-center gap-1 transition cursor-pointer" title="Buka dalam Tab Baharu">
             <span class="hidden sm:inline">Tab Asing</span>
             <span>↗</span>
           </a>
@@ -2482,7 +2462,7 @@
 
       <!-- IFRAME CONTAINER DENGAN BUTANG TERAPUNG KEMBALI -->
       <div class="flex-1 bg-slate-100 relative overflow-hidden">
-        <iframe id="kotPreviewIframe" src="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2026" class="w-full h-full border-0" title="Portal KOT 26" loading="lazy"></iframe>
+        <iframe id="kotPreviewIframe" src="https://fikreyxcode.github.io/kejohanan-olahraga-skrg/index.html?tahun=2027" class="w-full h-full border-0" title="Portal KOT 27" loading="lazy"></iframe>
 
         <!-- BUTANG TERAPUNG KEMBALI KE PAPAN INDUK -->
         <div class="absolute bottom-4 right-4 z-30 pointer-events-auto">
@@ -2628,11 +2608,11 @@
           <input type="text" id="liveEditExtraInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:ring-2 focus:ring-blue-500" placeholder="Contoh: Unit HEM / Gred DG44 / dsb.">
         </div>
 
-        <!-- Opsyen Auto-Penyegerakan ke Direktori 60 Staf -->
+        <!-- Opsyen Auto-Penyegerakan ke Direktori Staf -->
         <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
           <label class="flex items-start gap-2.5 cursor-pointer text-xs text-amber-950 font-medium">
             <input type="checkbox" id="liveEditSyncStaffCheck" checked class="mt-0.5 rounded text-blue-600 focus:ring-blue-500">
-            <span><strong>Segerakkan secara pintar:</strong> Kemas kini juga gambar dan nama ini ke dalam Direktori 60 Staf SK Ranggu jika nama sepadan.</span>
+            <span><strong>Segerakkan secara pintar:</strong> Kemas kini juga gambar dan nama ini ke dalam Direktori Staf SK Ranggu jika nama sepadan.</span>
           </label>
         </div>
 
@@ -2785,10 +2765,10 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=20261008_v30"></script>
-  <script src="js/sheets.js?v=20261008_v30"></script>
-  <script src="js/admin.js?v=20261008_v30"></script>
-  <script src="js/app.js?v=20261008_v30"></script>
+  <script src="js/data.js?v=20271203_v1"></script>
+  <script src="js/sheets.js?v=20271203_v1"></script>
+  <script src="js/admin.js?v=20271203_v1"></script>
+  <script src="js/app.js?v=20271203_v1"></script>
 
 </body>
 </html>

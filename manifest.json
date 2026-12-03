@@ -4,8 +4,8 @@
   "description": "Papan Induk Utama Pentadbiran, Kurikulum, HEM, Kokurikulum & Sidang Petang SK Ranggu Tawau (XBA3037)",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617",
+  "background_color": "#f8fcff",
+  "theme_color": "#dff4ff",
   "icons": [
     {
       "src": "assets/pwa/icon-192.png?v=20261008_v30",
