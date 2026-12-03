@@ -2397,11 +2397,22 @@ const DEFAULT_SYSTEM_DATA = {
 // ==========================================================================
 // FUNGSI BANTUAN FOTO STAF (GLOBAL PHOTO RESOLVER)
 // ==========================================================================
-window.getStaffPhoto = function(name) {
-  if (!name || typeof name !== "string") return "assets/photos/default.jpg";
-  
-  // Bersihkan sebarang gelaran / awalan
-  let cleaned = name.trim().toUpperCase()
+const PHOTO_CACHE_VERSION = "20271203_v4";
+
+function withPhotoVersion(url) {
+  if (!url || typeof url !== "string") return `assets/photos/default.jpg?v=${PHOTO_CACHE_VERSION}`;
+  if (url.startsWith("data:") || url.startsWith("http://") || url.startsWith("https://")) return url;
+  if (url.startsWith("assets/photos/")) {
+    const clean = url.split("?")[0];
+    return `${clean}?v=${PHOTO_CACHE_VERSION}`;
+  }
+  return url;
+}
+
+function normalizeStaffKey(name) {
+  return String(name || "")
+    .trim()
+    .toUpperCase()
     .replace(/^HJH\.\s*/i, "")
     .replace(/^HJ\.\s*/i, "")
     .replace(/^HAJI\s*/i, "")
@@ -2415,30 +2426,40 @@ window.getStaffPhoto = function(name) {
     .replace(/\s*\(SETIAUSAHA[^\)]*\)$/i, "")
     .replace(/\s*\(PENYELARAS[^\)]*\)$/i, "")
     .replace(/\s*\(AJK\)$/i, "")
+    .replace(/\b(BINTI|BTE\.?|BT\.?|BIN|B\.)\b/g, " ")
+    .replace(/[^A-Z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
+}
+
+window.getStaffPhoto = function(name) {
+  if (!name || typeof name !== "string") return withPhotoVersion("assets/photos/default.jpg");
+  
+  const cleanedNorm = normalizeStaffKey(name);
+  if (!cleanedNorm) return withPhotoVersion("assets/photos/default.jpg");
 
   // Semak secara terus dalam staffList jika ada
   if (window.SKR_DATA && Array.isArray(window.SKR_DATA.staffList)) {
     const found = window.SKR_DATA.staffList.find(s => {
-      const sName = s.name.toUpperCase();
-      return sName === cleaned || sName.includes(cleaned) || cleaned.includes(sName);
+      const sNorm = normalizeStaffKey(s.name);
+      return sNorm === cleanedNorm || sNorm.includes(cleanedNorm) || cleanedNorm.includes(sNorm);
     });
-    if (found && found.photo) return found.photo;
+    if (found && found.photo) return withPhotoVersion(found.photo);
   }
 
   // Fallback berdasarkan padanan kata kunci slug
-  const slug = cleaned.toLowerCase()
+  const slug = name.trim().toLowerCase()
     .replace(/[^a-z0-9]/g, "-")
     .replace(/-+/g, "-");
 
-  return `assets/photos/${slug}.jpg`;
+  return withPhotoVersion(`assets/photos/${slug}.jpg`);
 };
 
 // ==========================================================================
 // PENYIMPANAN LOCALSTORAGE & PEMBERSIHAN CACHE VERSI LAMA
 // ==========================================================================
 function apply2027OfficialUpdates(data) {
-  const photo = (slug) => `assets/photos/${slug}.jpg`;
+  const photo = (slug) => withPhotoVersion(`assets/photos/${slug}.jpg`);
   const classRow = (tahun, kelas, guru, slug) => ({
     tahun,
     kelas,
@@ -2519,7 +2540,7 @@ function apply2027OfficialUpdates(data) {
   if (ppm) {
     ppm.extraOfficers = [
       { name: "YENNY BINTI SANAUDI", photo: photo("yenny-binti-sanaudi") },
-      { name: "MISKA BINTI MARDIN", photo: photo("default") }
+      { name: "MISKA BINTI MARDIN", photo: photo("miska-binti-mardin") }
     ];
   }
 
@@ -2625,6 +2646,7 @@ function apply2027OfficialUpdates(data) {
   );
   data.staffList.forEach((member) => {
     if (member.name === "ROBIATUL AIDAWYAH") member.name = "ROBIATUL AIDAWYAH BINTI ABDULLAH";
+    if (member.name === "SITI RABIA BIN IBRAHIM") member.name = "SITI RABIA BINTI IBRAHIM";
     member.classAssigned = classAssignments[member.name] || null;
     member.role = member.role.split(" • ").filter((role) => !/^Guru Kelas\b/i.test(role)).join(" • ");
     if (member.classAssigned) member.role = [`Guru Kelas ${member.classAssigned}`, member.role].filter(Boolean).join(" • ");
@@ -2633,7 +2655,7 @@ function apply2027OfficialUpdates(data) {
   data.staffList.push(
     { id: 61, name: "NUR IZZATUL SYAHIRAH BINTI MUSAKAR", role: "Guru Kelas 5 Iltizam", type: "PPP", category: "Guru Kelas", tier: 3, photo: photo("default"), classAssigned: "5 Iltizam", isActive: true, status: "Aktif" },
     { id: 62, name: "RAHMATIA BINTI MOHAMAD", role: "Guru", type: "PPP", category: "Guru", tier: 4, photo: photo("default"), classAssigned: null, isActive: true, status: "Aktif" },
-    { id: 63, name: "MISKA BINTI MARDIN", role: "Pembantu Pengurusan Murid (PPM)", type: "AKP", category: "Anggota Kumpulan Pelaksana", tier: 4, photo: photo("default"), classAssigned: null, isActive: true, status: "Aktif" }
+    { id: 63, name: "MISKA BINTI MARDIN", role: "Pembantu Pengurusan Murid (PPM)", type: "AKP", category: "Anggota Kumpulan Pelaksana", tier: 4, photo: photo("miska-binti-mardin"), classAssigned: null, isActive: true, status: "Aktif" }
   );
 
   data.announcements = [
@@ -2658,13 +2680,31 @@ function apply2027OfficialUpdates(data) {
     }
   });
 
+  // Pastikan semua pautan foto tempatan menggunakan versi cache terkini
+  const stampPhotos = (node) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      node.forEach(stampPhotos);
+      return;
+    }
+    Object.keys(node).forEach((key) => {
+      const val = node[key];
+      if (typeof val === "string" && val.startsWith("assets/photos/")) {
+        node[key] = withPhotoVersion(val);
+      } else if (val && typeof val === "object") {
+        stampPhotos(val);
+      }
+    });
+  };
+  stampPhotos(data);
+
   return data;
 }
 
 apply2027OfficialUpdates(DEFAULT_SYSTEM_DATA);
 DEFAULT_SYSTEM_DATA.takwimEvents = DEFAULT_SYSTEM_DATA.takwim;
 
-const CURRENT_STORAGE_KEY = "SK_RANGGU_DASHBOARD_DATA_V29";
+const CURRENT_STORAGE_KEY = "SK_RANGGU_DASHBOARD_DATA_V30";
 
 function getStoredData() {
   try {

@@ -1,6 +1,6 @@
 // Service Worker Rasmi SK Ranggu PWA
-// Versi: 20271203_v3_tanpa_logo_kpm
-const CACHE_NAME = 'sk-ranggu-pwa-v33-tanpa-logo-kpm';
+// Versi: 20271203_v4_foto_guru_rasmi
+const CACHE_NAME = 'sk-ranggu-pwa-v34-foto-guru-rasmi';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -29,7 +29,7 @@ const ASSETS_TO_CACHE = [
   './assets/suis/favicon-32.png',
   './assets/suis/favicon-64.png',
   './assets/suis/favicon.ico',
-  './js/data.js?v=20271203_v3',
+  './js/data.js?v=20271203_v4',
   './js/sheets.js?v=20271203_v1',
   './js/admin.js?v=20271203_v1',
   './js/app.js?v=20271203_v3',
