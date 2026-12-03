@@ -65,7 +65,7 @@
 
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="css/style.css?v=20271203_v1">
+  <link rel="stylesheet" href="css/style.css?v=20271203_v2">
   <script>
     // Pastikan Safari & pelayar memuatkan favicon SK Ranggu terkini tanpa terkesan cache lama
     (function() {
@@ -142,16 +142,16 @@
     <!-- Corak pencahayaan latar belakang halus -->
     <div class="absolute inset-0 bg-radial-gradient pointer-events-none opacity-40"></div>
 
-    <div class="max-w-5xl mx-auto relative z-10">
+    <div class="max-w-7xl mx-auto relative z-10">
 
       <!-- =========================================================================
-           PAPARAN DESKTOP & TABLET (>= 768px): 3 LAJUR SEIMBANG & PADAT
+           PAPARAN DESKTOP: 3 LAJUR SEIMBANG & PADAT
            ========================================================================= -->
-      <div class="hidden md:flex items-center justify-between gap-6">
+      <div class="school-hero-desktop hidden lg:grid items-center gap-4 xl:gap-6">
         
         <!-- KIRI: LENCANA KPM (CUTOUT KEMAS) -->
-        <div class="flex items-center gap-3 shrink-0">
-          <div class="w-20 h-20 lg:w-24 lg:h-24 flex items-center justify-center transition-all duration-300 hover:scale-105">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-20 h-20 xl:w-24 xl:h-24 shrink-0 flex items-center justify-center">
             <img src="assets/logo-kpm-cutout.png?v=20261008_v30" alt="Logo KPM" class="kpm-logo-img w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
           </div>
           <div class="text-left">
@@ -162,7 +162,7 @@
         </div>
 
         <!-- TENGAH: IDENTITI PAPAN INDUK UTAMA SEKOLAH -->
-        <div class="text-center flex-1 max-w-xl px-2">
+        <div class="text-center min-w-0 px-2">
           <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-bold text-amber-300 mb-1.5 shadow-xs">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             PAPAN INDUK UTAMA PENGURUSAN SEKOLAH
@@ -190,23 +190,21 @@
         </div>
 
         <!-- KANAN: LENCANA SK RANGGU (CUTOUT KEMAS) -->
-        <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center justify-end gap-2 xl:gap-3 min-w-0">
           <div class="text-right">
             <div class="text-xs font-black text-amber-300 tracking-wider uppercase">SK RANGGU TAWAU</div>
             <div class="text-[10px] text-slate-200 font-medium">Peti Surat 842, 91008 Tawau</div>
             <div class="text-[10px] text-emerald-300 font-bold">Gred A Luar Bandar (XBA3037)</div>
           </div>
-          <div class="w-20 h-20 lg:w-24 lg:h-24 flex items-center justify-center transition-all duration-300 hover:scale-105">
-            <img src="assets/logo-skrg-cutout.png?v=20261008_v30" alt="Lencana SK Ranggu" class="school-logo-img w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
-          </div>
+          <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" width="466" height="600" class="school-logo-img school-crest school-crest--desktop" fetchpriority="high">
         </div>
 
       </div>
 
       <!-- =========================================================================
-           PAPARAN MOBILE (< 768px): LOGO SEBARIS DI ATAS, TAJUK DI BAWAH
+           PAPARAN TELEFON & TABLET: LOGO SEBARIS DI ATAS, TAJUK DI BAWAH
            ========================================================================= -->
-      <div class="md:hidden flex flex-col items-center gap-3">
+      <div class="lg:hidden flex flex-col items-center gap-3">
         
         <!-- BARIS ATAS MOBILE: LOGO KPM (KIRI) & LOGO SKRG (KANAN) SEBARIS CUTOUT -->
         <div class="flex items-center justify-between w-full px-2">
@@ -227,9 +225,7 @@
               <span class="text-[11px] font-black text-amber-300 uppercase block">SK RANGGU</span>
               <span class="text-[9px] text-emerald-300 block font-bold">XBA3037</span>
             </div>
-            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
-              <img src="assets/logo-skrg-cutout.png?v=20261008_v30" alt="Lencana SK Ranggu" class="school-logo-img w-full h-full object-contain filter drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]">
-            </div>
+            <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" width="466" height="600" class="school-logo-img school-crest school-crest--compact" fetchpriority="high">
           </div>
         </div>
 
@@ -1644,7 +1640,7 @@
       
       <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-royal-900">
         <div class="flex items-center gap-3">
-          <img src="assets/logo-skrg-cutout.png?v=20261008_v30" alt="SK Ranggu" class="school-logo-img w-12 h-12 object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+          <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" class="school-logo-img w-14 h-16 object-contain">
           <div>
             <h4 class="font-extrabold text-white text-base school-name-text">PAPAN INDUK UTAMA SEKOLAH KEBANGSAAN RANGGU</h4>
             <p class="text-xs text-slate-400 school-address-text">Peti Surat 842, 91008 Tawau, Sabah • Kod: <span class="text-amber-300 font-mono font-bold school-code-text">XBA3037</span></p>
@@ -1861,7 +1857,7 @@
               <span class="font-bold text-slate-800 block">Lencana / Logo SK Ranggu:</span>
               <div class="flex items-center gap-3">
                 <div class="w-16 h-16 rounded-xl bg-slate-100 p-1 border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
-                  <img id="admSchoolLogoPreview" src="assets/logo-skrg-cutout.png?v=20261008_v30" alt="Logo Sekolah" class="w-full h-full object-contain">
+                  <img id="admSchoolLogoPreview" src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" class="w-full h-full object-contain">
                 </div>
                 <div class="space-y-1.5 flex-1 min-w-0">
                   <input type="file" id="admSchoolLogoFile" accept="image/*" class="text-[11px] p-1 border rounded-lg bg-white w-full" onchange="handleSchoolLogoUpload(event, 'school')">
@@ -2685,7 +2681,7 @@
         </div>
         <div class="h-10 w-px bg-white/20"></div>
         <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
-          <img src="assets/logo-skrg-cutout.png?v=20261008_v30" alt="Lencana SK Ranggu" class="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
+          <img src="assets/skrg.png?v=20271203_v2" alt="Lencana rasmi SK Ranggu" class="school-logo-img w-full h-full object-contain">
         </div>
       </div>
 
@@ -2765,10 +2761,10 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=20271203_v1"></script>
+  <script src="js/data.js?v=20271203_v2"></script>
   <script src="js/sheets.js?v=20271203_v1"></script>
   <script src="js/admin.js?v=20271203_v1"></script>
-  <script src="js/app.js?v=20271203_v1"></script>
+  <script src="js/app.js?v=20271203_v2"></script>
 
 </body>
 </html>
